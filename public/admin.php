@@ -98,7 +98,7 @@ if (!puede_pagina($p)) {
 }
 // (v12) Módulos del plan: si el plan de la liga o escuela no incluye esa sección, se ofrece cambiar de plan
 if (!es_super() && ($mod_p = modulo_de_pagina($p)) !== '' && liga_trabajo() && !modulo_activo(liga_trabajo(), $mod_p)) {
-    flash('Su plan no incluye «' . nombre_modulo($mod_p) . '».' . texto_app_ios(' Puede cambiar de plan aquí.', ''), 'error'); // (13 nov 2026) iPhone: sin «cambie de plan»
+    flash(texto_app_ios('Su plan no incluye «' . nombre_modulo($mod_p) . '». Puede cambiar de plan aquí.', '«' . nombre_modulo($mod_p) . '» no está activo en esta cuenta.'), 'error'); // (13 nov / 29 nov 2026) iPhone: sin «plan» ni «cambie de plan»
     ir('admin.php?p=mi_plan');
 }
 if (es_post() && !in_array($p, ['seguridad', 'clave'], true) && !puede_pagina($p, true, post('accion'))) {

@@ -27,9 +27,10 @@ function motivo_solo_pagadas(?array $liga, string $modulo = ''): string
     if (es_super()) return '';
     if (!$liga) return 'Elija primero una liga o escuela.';
     $ios = function_exists('en_app_ios') && en_app_ios(); // (25 nov 2026) iPhone: sin «al contratar», «plan pagado» ni «planes completos»
-    if (!empty($liga['es_demo'])) return 'Esta función no está disponible en la demostración' . ($ios ? '.' : ': se activa al contratar ' . marca() . '.');
-    if (!empty($liga['es_prueba']) || estado_suscripcion($liga)['estado'] === 'prueba') return $ios ? 'Esta función no está disponible durante el periodo de prueba.' : 'Esta función se activa cuando su cuenta pasa de la demo a un plan pagado.';
-    if ($modulo !== '' && !modulo_activo($liga, $modulo)) return 'Su plan no incluye «' . nombre_modulo($modulo) . '».' . ($ios ? '' : ' Está en los planes completos (Profesional y Escuela Completo).');
+    // (29 nov 2026) iPhone: sin «demostración», «periodo de prueba» ni «su plan» (regla 3.1.1 de Apple y del dueño)
+    if (!empty($liga['es_demo'])) return $ios ? 'Esta función no está activa en esta cuenta.' : 'Esta función no está disponible en la demostración: se activa al contratar ' . marca() . '.';
+    if (!empty($liga['es_prueba']) || estado_suscripcion($liga)['estado'] === 'prueba') return $ios ? 'Esta función no está activa en esta cuenta.' : 'Esta función se activa cuando su cuenta pasa de la demo a un plan pagado.';
+    if ($modulo !== '' && !modulo_activo($liga, $modulo)) return $ios ? '«' . nombre_modulo($modulo) . '» no está activo en esta cuenta.' : 'Su plan no incluye «' . nombre_modulo($modulo) . '». Está en los planes completos (Profesional y Escuela Completo).';
     return '';
 }
 
@@ -44,7 +45,7 @@ function pantalla_solo_pagadas(string $titulo, string $motivo, string $volver = 
     <h1><?= e($titulo) ?></h1>
     <div class="tarjeta" style="max-width:720px">
       <p style="font-size:1.1rem">🔒 <?= e($motivo) ?></p>
-      <p class="suave"><?= en_app_ios() ? 'En las cuentas pagadas se puede subir' : 'Con un plan pagado puede subir' ?> de una sola vez todos sus <?= $liga && es_escuela($liga) ? 'alumnos, grupos, profesores y sedes' : 'equipos, jugadores, árbitros, canchas y competidores' ?> desde Excel, y descargar una copia de todos sus datos cuando quiera.</p>
+      <?php if (!en_app_ios()): // (29 nov 2026) iPhone: sin «cuentas pagadas» ni «plan pagado» ?><p class="suave">Con un plan pagado puede subir de una sola vez todos sus <?= $liga && es_escuela($liga) ? 'alumnos, grupos, profesores y sedes' : 'equipos, jugadores, árbitros, canchas y competidores' ?> desde Excel, y descargar una copia de todos sus datos cuando quiera.</p><?php endif; ?>
       <div class="acciones">
         <?php if (en_app_ios()): // (13 nov 2026) en el iPhone no se vende ?>
         <?php elseif ($liga && empty($liga['es_demo'])): ?><a class="btn" href="admin.php?p=mi_plan">Ver planes y pagar</a><?php else: ?><a class="btn" href="<?= e(url_empezar()) ?>">Solicitar mi cuenta</a><?php endif; ?>

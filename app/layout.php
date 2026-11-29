@@ -29,6 +29,7 @@ function tk_linea_plan(?array $liga): string
 {
     if (!$liga) return es_super() ? marca() . ' · Superadministrador' : (usuario() ? marca() : 'Ingreso al panel');
     $base = marca() . ' · ' . tk_tipo_negocio($liga);
+    if (function_exists('en_app_ios') && en_app_ios()) return $base; // (29 nov 2026) iPhone (Apple 3.1.1): sin «Demo» ni el nombre del plan
     if (!empty($liga['es_demo'])) return $base . ' · Demostración';
     if (cuenta_en_demo($liga)) return $base . ' · Demo';
     $plan = plan_de_liga($liga);

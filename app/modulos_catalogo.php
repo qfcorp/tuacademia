@@ -794,7 +794,7 @@ function modulo_encendido(?array $liga, string $m): bool
 function exigir_modulo_panel(?array $liga, string $m): void
 {
     if (!$liga || $m === '' || es_super() || modulo_encendido($liga, $m)) return;
-    throw new RuntimeException('Su plan no incluye «' . nombre_modulo($m) . '». Puede pedirlo en ⭐ Mi plan.');
+    throw new RuntimeException(texto_app_ios('Su plan no incluye «' . nombre_modulo($m) . '». Puede pedirlo en ⭐ Mi plan.', '«' . nombre_modulo($m) . '» no está activo en esta cuenta.')); // (29 nov 2026) iPhone: sin «plan»
 }
 
 /** Para los portales que no muestran página (JSON o imagen): 403 corto si la cuenta no tiene el módulo. */

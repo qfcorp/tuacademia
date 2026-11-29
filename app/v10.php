@@ -156,8 +156,9 @@ function html_aviso_vencimiento(array $liga): string
     $datos = trim((string)ajuste('ventas_datos_pago'));
     $wa = telefono_wa((string)ajuste('ventas_whatsapp'));
     $cuando = $s['dias'] === 0 ? 'vence HOY' : ($s['dias'] === 1 ? 'vence MAÑANA' : 'vence en ' . $s['dias'] . ' días');
+    $ios = function_exists('en_app_ios') && en_app_ios(); // (29 nov 2026) iPhone: «Su acceso a …», sin «demo» ni «suscripción»
     $h = '<div class="aviso-vence">'
-        . '<div class="aviso-vence-tit">⏰ ' . ($s['estado'] === 'prueba' ? 'Su demo' : 'Su suscripción') . ' de ' . e(marca()) . ' ' . $cuando . ' (' . e($liga['vence']) . ')</div>'
+        . '<div class="aviso-vence-tit">⏰ ' . ($ios ? 'Su acceso a ' . e(marca()) . ' ' . str_replace('vence', 'termina', $cuando) : ($s['estado'] === 'prueba' ? 'Su demo' : 'Su suscripción') . ' de ' . e(marca()) . ' ' . $cuando) . ' (' . e($liga['vence']) . ')</div>'
         . (function_exists('en_app_ios') && en_app_ios() ? '' : '<p>Para que el panel siga funcionando sin interrupciones, renueve antes de esa fecha.</p>');
     if (function_exists('en_app_ios') && en_app_ios()) return $h . '</div>'; // (13 nov 2026) iPhone: solo cuándo vence (sin valor, datos para pagar, botones ni WhatsApp)
     if ($valor !== '') $h .= '<p class="aviso-vence-valor">💵 ' . e($valor) . '</p>';

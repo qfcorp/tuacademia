@@ -37,12 +37,16 @@ cabecera_admin('Ayuda');
 <div class="tarjeta" id="respuesta" style="max-width:760px">
   <h2 style="margin-top:0"><?= e($pregunta) ?></h2>
   <div class="ayuda-respuesta" style="line-height:1.55"><?= ia_html((string)$resp['respuesta']) ?></div>
+  <?php if (en_app_ios()): // (29 nov 2026) iPhone (Apple 3.1.1): sin el WhatsApp de Tukán (es el de ventas) ?>
+  <p class="suave" style="margin-bottom:0">¿Le sirvió? Si no, escríbanos a <a href="mailto:info@tukansoftware.com">info@tukansoftware.com</a>.</p>
+  <?php else: ?>
   <p class="suave" style="margin-bottom:0">¿Le sirvió? Si no, escríbanos por WhatsApp <a target="_blank" rel="noopener" href="https://wa.me/<?= $wa ?>?text=<?= rawurlencode('Hola, tengo una duda con ' . marca() . ': ' . $pregunta) ?>">098 366 2181</a>.</p>
+  <?php endif; ?>
 </div>
 <?php endif; ?>
 <div class="tarjeta" id="ayuda-manuales" style="max-width:760px">
   <h2 style="margin-top:0">📚 Manual y primeros pasos</h2>
-  <p style="margin:0">Descárguelos en PDF para leerlos o imprimirlos<?= cuenta_en_demo($liga) ? ' mientras prueba su demo' : '' ?>.</p>
+  <p style="margin:0">Descárguelos en PDF para leerlos o imprimirlos<?= cuenta_en_demo($liga) && !en_app_ios() ? ' mientras prueba su demo' : '' ?>.</p>
   <?= html_botones_manual_pdf($liga) // (10 nov 2026) para todos ?>
 </div>
 <p class="suave">También puede leer los <a href="manual" target="_blank">manuales</a> en la web o abrir un <a href="admin.php?p=soporte">ticket de soporte</a>.</p>

@@ -214,6 +214,10 @@ function html_tarjeta_demo(?array $l): string
     $dias = $s['estado'] === 'prueba' ? ((int)$s['dias'] === 0 ? 'vence hoy' : 'le quedan ' . (int)$s['dias'] . ' día' . ((int)$s['dias'] === 1 ? '' : 's')) : 'terminó';
     $plan = function_exists('en_app_tienda') && en_app_tienda() || !puede('config') ? '' // (13 nov 2026) en las apps de Google Play y de iPhone no se contrata
         : '<a class="tk-boton chico" href="admin.php?p=mi_plan#contratar">⭐ Ver Mi plan</a>';
+    if (function_exists('en_app_ios') && en_app_ios()) { // (29 nov 2026) iPhone (Apple 3.1.1): sin «Demo», «Su demo dura» ni los PDF
+        $dias_ios = $s['estado'] === 'prueba' ? ((int)$s['dias'] === 0 ? 'termina hoy' : 'termina en ' . (int)$s['dias'] . ' día' . ((int)$s['dias'] === 1 ? '' : 's')) : 'terminó';
+        return '<div class="tk-tira tarjeta-demo" id="tarjeta-demo"><div><span>⏳ Su acceso ' . e($dias_ios) . ($hasta !== '' && $s['estado'] === 'prueba' ? ' (' . e($hasta) . ')' : '') . '.</span></div></div>';
+    }
     return '<div class="tk-tira tarjeta-demo" id="tarjeta-demo"><div>'
         . '<span>⏳ <b>Demo:</b> ' . e($dias) . '.</span> '
         . '<b>🎁 ' . ($hasta !== '' ? 'Su demo dura hasta el ' . e($hasta) . '.' : 'Está en su demo.') . (function_exists('en_app_ios') && en_app_ios() ? '' : ' Descargue el manual y la guía de primeros pasos') . '</b>' // (25 nov 2026) iPhone: sin los PDF

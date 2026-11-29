@@ -7,7 +7,7 @@
 $liga = requiere_liga();
 $lid = (int)$liga['id'];
 $por = usuario()['nombre'];
-if (!entrenamientos_activos($liga) && !es_super()) throw new RuntimeException('El plan de la escuela no incluye la planificación de entrenamientos.');
+if (!entrenamientos_activos($liga) && !es_super()) throw new RuntimeException(texto_app_ios('El plan de la escuela no incluye la planificación de entrenamientos.', 'La planificación de entrenamientos no está activa en esta cuenta.'));
 preparar_ejercicios($lid);
 $grupos = grupos_visibles($lid);
 $gid = (int)get('g') ?: (int)($grupos[0]['id'] ?? 0);

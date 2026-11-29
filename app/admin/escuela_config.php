@@ -42,7 +42,7 @@ if (es_post()) {
         flash(post('esc_inscripcion') === '1' ? 'Inscripción en línea abierta.' : 'Inscripción en línea cerrada.');
     } elseif ($accion === 'formativas') {
         // (v17) Modo club: divisiones formativas (partidos, maduración, cuerpo técnico, valoraciones, colegio)
-        if (post('esc_formativas') === '1' && !modulo_activo($liga, 'esc_formativas') && !es_super()) throw new RuntimeException('Su plan no incluye las divisiones formativas.' . texto_app_ios(' Puede cambiar de plan en Mi plan.', ''));
+        if (post('esc_formativas') === '1' && !modulo_activo($liga, 'esc_formativas') && !es_super()) throw new RuntimeException(texto_app_ios('Su plan no incluye las divisiones formativas. Puede cambiar de plan en Mi plan.', 'Las divisiones formativas no están activas en esta cuenta.'));
         q('UPDATE ligas SET esc_formativas = ? WHERE id = ?', [post('esc_formativas') === '1' ? 1 : 0, $lid]);
         flash(post('esc_formativas') === '1' ? 'Divisiones formativas activadas: ahora tiene el menú 🏆 Club y la pestaña Club en la ficha de cada alumno.' : 'Divisiones formativas desactivadas (los datos se conservan).');
     } elseif ($accion === 'sede_nueva') {
@@ -123,7 +123,7 @@ $ed = puede('config', true);
 <div class="tarjeta" id="formativas"<?= es_academia() && !acad_muestra_posicion($liga) ? ' style="display:none"' : '' ?>>
   <h2 style="margin-top:0">🏆 Divisiones formativas (modo club)</h2>
   <p class="suave" style="margin-top:0">Para clubes y academias que compiten con sus categorías (Sub-10 a Sub-19). Agrega: <b>partidos con convocatoria y minutos jugados</b>, <b>maduración y pico de crecimiento</b>, <b>notas del cuerpo técnico por área</b> (preparación física, psicología, nutrición, médico), <b>valoraciones con potencial</b>, <b>seguimiento del colegio</b> y <b>lesiones con fases de regreso</b>. Si su escuela es recreativa, déjelo apagado: el menú queda más simple.</p>
-  <?php if (!modulo_activo($liga, 'esc_formativas') && !es_super()): ?><p class="aviso aviso-info">Su plan actual no incluye esta sección.<?php if (!en_app_ios()): // (25 nov 2026) iPhone: sin «Ver planes» ?> <a href="admin.php?p=mi_plan">Ver planes</a>.<?php endif; ?></p><?php endif; ?>
+  <?php if (!modulo_activo($liga, 'esc_formativas') && !es_super()): ?><p class="aviso aviso-info"><?= texto_app_ios('Su plan actual no incluye esta sección.', 'Esta sección no está activa en esta cuenta.') ?><?php if (!en_app_ios()): // (25 nov 2026) iPhone: sin «Ver planes» ?> <a href="admin.php?p=mi_plan">Ver planes</a>.<?php endif; ?></p><?php endif; ?>
   <form method="post"><?= csrf_campo() ?><input type="hidden" name="accion" value="formativas">
     <label class="check"><input type="checkbox" name="esc_formativas" value="1" <?= !empty($liga['esc_formativas']) ? 'checked' : '' ?>> Activar las divisiones formativas en esta escuela</label>
     <?php if ($ed): ?><button class="btn" style="margin-top:8px">Guardar</button><?php endif; ?>

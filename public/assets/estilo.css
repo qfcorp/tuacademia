@@ -994,3 +994,9 @@ body.tk .ayuda-menu a { color: var(--tk-tinta); }
 body.tk .tk-marca small { color: inherit; }
 body.tk .jugador-card .dorsal, body.tk .sorteo-grupo h3, body.tk .eval-num input:checked + b, body.tk .periodos button.activo, body.tk .rpe input:checked + b,
 body.tk .esq-paso, body.tk .dir-tabs a.activa, body.tk .comparativa .comp-dest, body.tk .plan-cinta { color: var(--tk-color-texto); }
+
+/* (29 nov 2026) Inicio del superadministrador: 3 columnas en celular y 6 en escritorio */
+.botones-super .botones-rejilla { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.botones-super .boton-grande { padding: 10px; }
+.botones-super .boton-grande b { font-size: .9rem; }
+@media (min-width: 1000px) { .botones-super .botones-rejilla { grid-template-columns: repeat(6, 1fr); gap: 12px; } .botones-super .boton-grande { padding: 14px; } .botones-super .boton-grande small { display: block; } }

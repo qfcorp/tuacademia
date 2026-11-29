@@ -4,7 +4,24 @@ $liga = liga_trabajo();
 
 if (!$liga) {
     if (es_super()) {
-        ir('admin.php?p=ligas');
+        // (29 nov 2026) Inicio gráfico del superadministrador: saludo, cifras y botones grandes a cada sección
+        $n_cuentas = (int)valor('SELECT COUNT(*) FROM ligas WHERE es_demo = 0 AND activa = 1');
+        $n_demos = solicitudes_demo_nuevas();
+        $n_pagos = pagos_por_revisar();
+        $n_tickets = tickets_pendientes_super();
+        cabecera_admin('Inicio');
+        echo tk_saludo('Su panel de superadministrador: clientes, ventas y soporte de ' . marca());
+        ?>
+<div class="tk-cifras">
+  <?= tk_cifra('Ligas y escuelas', (string)$n_cuentas, 'Clientes activos', 'programa') ?>
+  <?= tk_cifra('Demos nuevas', (string)$n_demos, 'Solicitudes por atender', $n_demos ? 'aviso' : 'ok') ?>
+  <?= tk_cifra('Pagos por revisar', (string)$n_pagos, 'Comprobantes de clientes', $n_pagos ? 'mal' : 'ok') ?>
+  <?= tk_cifra('Tickets de soporte', (string)$n_tickets, 'Pendientes de respuesta', $n_tickets ? 'aviso' : 'ok') ?>
+</div>
+<?= html_botones_inicio('botones-super') ?>
+<?php
+        pie_admin();
+        return;
     }
     cabecera_admin('Inicio');
     echo '<div class="aviso aviso-error">Su usuario no tiene una liga asignada. Pida al administrador que le asigne una.</div>';

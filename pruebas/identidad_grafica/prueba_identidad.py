@@ -123,6 +123,7 @@ chk(php('echo ajuste("pasos_ocultos_%s");' % lids[e1]) != '1', 'Solo consulta: n
 print('\n== Superadministrador')
 ss, r = entrar('super@prueba.com')
 chk('<body class="tk admin">' in r.text and 'Superadministrador' in r.text, 'súper: panel nuevo con la sección Superadministrador')
+chk('class="tk-saludo"' in r.text and 'class="tk-cifras"' in r.text and 'botones-inicio no-imprimir botones-super' in r.text and r.text.count('class="boton-grande"') >= 10, 'súper: Inicio gráfico con saludo, cifras y botones grandes')
 menu = re.search(r'<nav class="tk-menu"[^>]*>(.*?)</nav>', r.text, re.S)
 ops = re.findall(r'<a href="([^"]+)"', menu.group(1) if menu else '')
 malas = []

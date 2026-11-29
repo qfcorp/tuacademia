@@ -1,6 +1,6 @@
 # Bloc de notas — TuAcademia (nombre provisional)
 
-Para Dimitry. Escrito en español sencillo. Última actualización: 29 de noviembre de 2026 (ver **App de iPhone, tercera parte: sin plan, demo ni periodo de prueba**, al final; antes: **App de iPhone, segunda parte** y **Súper usuario por el login normal**).
+Para Dimitry. Escrito en español sencillo. Última actualización: 29 de noviembre de 2026 (ver **Conector con el Panel Tukán Central: dos consultas de solo lectura para el bot de soporte**, al final; antes: **App de iPhone, tercera parte: sin plan, demo ni periodo de prueba**, al final; antes: **App de iPhone, segunda parte** y **Súper usuario por el login normal**).
 
 ---
 
@@ -708,3 +708,14 @@ enlaces para pedir demo o comprar. Lo que la academia cobra a SUS alumnos (pensi
   módulos 108, cancelar plan 11, usuarios 43, app Android 73, central v2 394, recorrido 0 páginas con error; prueba_academia 258/259 y prueba_ia
   con 1 falla del manual, las dos ya estaban así en main.
 - Servidor: `cd $HOME/tuacademia && git pull && cd $HOME && sudo bash tuacademia/vps/vps/vps_2_codigo.sh` (no toca la base).
+
+
+---
+
+## 29 nov 2026 — Conector con el Panel Tukán Central: dos consultas de SOLO LECTURA para el bot de soporte
+- Nuevas operaciones de «ejecutar» (firmadas v2 como las demás, con `cliente_id`): **`consultar_clases_hoy`** (datos: `fecha` opcional AAAA-MM-DD, por defecto hoy; usa `horario_particular_del_dia`: clases particulares 1 a 1 con alumno, profesor, lugar y si ya se marcó) y **`consultar_deudores`** (sin datos; alumnos activos con pagos VENCIDOS en `esc_cargos`, de mayor a menor, con el total, usando `estado_pagos`; no cuenta los «por vencer» ni lo ya pagado).
+- Devuelven `resultado.mensajes` = lista de textos listos para WhatsApp (cada uno de 3500 letras o menos, máximo 6, español, emojis simples; si no caben dice «…y N más»), más `total` y la lista estructurada. Sin datos: «No hay clases particulares…» / «No hay pagos vencidos…».
+- **No escriben nada**: ni en las tablas del negocio ni en la bitácora (`tc2_ejecutar` salta la línea de bitácora cuando la operación devuelve `bitacora = ''`); solo queda la fila de idempotencia en `tukan_central_operaciones`. Solo ven la academia del `cliente_id`. Una academia suspendida da 403 como las demás.
+- Archivos: `app/tukan_central_lectura.php` (nuevo, se carga al final de `app/tukan_central.php`), `app/tukan_central.php` (lista `TC_OPERACIONES` y 2 casos en `tc2_operacion`).
+- Pruebas: `pruebas/tukan_central/prueba_central_lectura.py` (24: mensajes, orden, fecha, acotado a su academia, 90 deudores caben en ≤ 6 mensajes, operación desconocida 403, cliente que no existe 404, firma mala 401, ninguna tabla cambia) y `prueba_central_v2.py` ajustada (21 operaciones). Corridas limpias: central v1 125/125 y 121/121 (modo ligas), v2 394/394 y 378/378 (ligas), módulos 108/108 y 79/79.
+- Manuales y presentaciones: sin cambios (son consultas internas del bot, el cliente no las ve).

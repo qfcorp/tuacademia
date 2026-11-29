@@ -34,7 +34,7 @@ const TC_REVISION = 4;           // sube cuando se agregan cosas al v2 sin rompe
 const TC_LIMITE_MINUTO = 120;    // pedidos por minuto por IP (todos)
 const TC_LIMITE_RECHAZOS = 30;   // pedidos rechazados (401) por minuto por IP
 const TC_ACCIONES_V2 = ['capacidades', 'clientes', 'cliente', 'cotizar', 'planes', 'solicitudes', 'solicitud', 'adjunto', 'finanzas', 'ejecutar', 'modulos', 'ia_uso'];
-const TC_OPERACIONES = ['crear_demo', 'extender_prueba', 'registrar_pago', 'anular_pago', 'aprobar_comprobante', 'rechazar_comprobante',
+const TC_OPERACIONES = ['consultar_clases_hoy', 'consultar_deudores', 'crear_demo', 'extender_prueba', 'registrar_pago', 'anular_pago', 'aprobar_comprobante', 'rechazar_comprobante',
     'suspender', 'reactivar', 'cambiar_plan', 'nueva_clave_dueno', 'nota_interna', 'atender_solicitud', 'responder_ticket',
     'pausar', 'borrar_cliente', 'restaurar_cliente', // (Anexo A)
     'cambiar_modulos', 'guardar_modulos', // (Anexo B)
@@ -2037,7 +2037,7 @@ function tc2_ejecutar(array $p, array $d): never
         ] + ($r['arriba'] ?? []); // (Anexo A) borrar_cliente: «copia» y «borrar_definitivo_el» también arriba
         // auditoría: una línea en la bitácora del programa con quién, qué, sobre qué cliente y la clave de operación
         $lid = $r['liga_id'] ?? null;
-        bitacora_evento('tukan_central', mb_substr($r['bitacora'] ?? $r['mensaje'], 0, 420) . ' (op ' . substr($op_id, 0, 8) . ')', $lid, $r['registro_id'] ?? null);
+        if (($r['bitacora'] ?? null) !== '') bitacora_evento('tukan_central', mb_substr($r['bitacora'] ?? $r['mensaje'], 0, 420) . ' (op ' . substr($op_id, 0, 8) . ')', $lid, $r['registro_id'] ?? null);
         if ($lid) {
             $c = tc2_clientes_resumen([$lid]) ?: tc2_clientes_resumen([$lid], true); // (Anexo A) el de la papelera también
             $resp['cliente'] = $c[$lid] ?? null;
@@ -2117,6 +2117,12 @@ function tc2_operacion(string $accion, array $d, array $ctx): array
 {
     $nprod = tc_producto()[1];
     switch ($accion) {
+        case 'consultar_clases_hoy': // (29 nov 2026, bot de soporte) SOLO LEE: clases particulares del día
+            return tc2_op_consultar_clases_hoy($d, $ctx);
+
+        case 'consultar_deudores': // (29 nov 2026, bot de soporte) SOLO LEE: alumnos con pagos vencidos
+            return tc2_op_consultar_deudores($d, $ctx);
+
         case 'crear_demo':
             return tc2_op_crear_demo($d, $ctx);
 
@@ -2697,3 +2703,4 @@ function tc2_ia_uso(array $d): array
     return ia_uso_central($mes);
 }
 
+require_once __DIR__ . '/tukan_central_lectura.php'; // (29 nov 2026) operaciones de solo lectura del bot de soporte

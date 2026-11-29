@@ -280,9 +280,9 @@ cap = j(r)
 chk(r.status_code == 200 and r.headers.get('Content-Type', '').startswith('application/json') and 'no-store' in r.headers.get('Cache-Control', ''), 'capacidades: 200 JSON no-store')
 chk(cap.get('ok') is True and cap.get('protocolo') == 2 and cap.get('accion') == 'capacidades' and cap.get('producto') == PRODUCTO and re.search(r'[+-]\d\d:\d\d$', cap.get('generado', '')),
     'capacidades: ok, protocolo 2, accion, producto y generado con zona')
-OPS = ['crear_demo', 'extender_prueba', 'registrar_pago', 'anular_pago', 'aprobar_comprobante', 'rechazar_comprobante', 'suspender', 'reactivar', 'cambiar_plan',
+OPS = ['consultar_clases_hoy', 'consultar_deudores', 'crear_demo', 'extender_prueba', 'registrar_pago', 'anular_pago', 'aprobar_comprobante', 'rechazar_comprobante', 'suspender', 'reactivar', 'cambiar_plan',
        'nueva_clave_dueno', 'nota_interna', 'atender_solicitud', 'responder_ticket', 'pausar', 'borrar_cliente', 'restaurar_cliente', 'cambiar_modulos', 'guardar_modulos', 'ia_tope']
-chk(cap.get('ejecutar') == OPS, 'capacidades: las 19 operaciones de TuVocalía/TuAcademia, con las del anexo A, B y C (sin guardar_plan ni cancelar)')
+chk(cap.get('ejecutar') == OPS, 'capacidades: las 21 operaciones de TuVocalía/TuAcademia, con las del anexo A, B y C (sin guardar_plan ni cancelar)')
 chk(set(cap.get('acciones', [])) == {'capacidades', 'estado', 'sso', 'clientes', 'cliente', 'cotizar', 'planes', 'solicitudes', 'solicitud', 'adjunto', 'finanzas', 'ejecutar', 'modulos', 'ia_uso'}, 'capacidades: las 14 acciones (con «modulos» e «ia_uso»)')
 chk(cap.get('sso_ir') is True and cap.get('rutas_sso') == ['/admin.php'] and cap.get('unico') is False and cap.get('moneda') == 'USD' and cap.get('zona_horaria') == 'America/Guayaquil', 'capacidades: sso_ir, rutas, moneda y zona')
 chk(cap.get('meses_libres') is True and cap.get('planes_editar') is False and cap.get('limites', {}).get('dias_prueba_max') == 90 and cap.get('revision') == 4, 'capacidades: meses libres, planes no editables, límites (revisión 4: anexo C)')

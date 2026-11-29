@@ -106,12 +106,12 @@ function texto_estado_ios(array $liga, array $sus): string
     switch ($sus['estado'] ?? '') {
         case 'sin_limite':
             return $nombre !== '' ? 'Tu plan: ' . $nombre . '. Activo.' : 'Tu cuenta está activa.';
-        case 'prueba':
-            return 'Tu periodo de prueba: activo hasta el ' . $vence . '.';
+        case 'prueba': // (29 nov 2026) sin «periodo de prueba»
+            return 'Tu cuenta está activa hasta el ' . $vence . '.';
         case 'activa':
             return 'Tu plan: ' . ($nombre !== '' ? $nombre : 'activo') . '. Activo hasta el ' . $vence . '.';
         default: // gracia o vencida
-            if ($prueba) return 'Tu periodo de prueba terminó.';
+            if ($prueba) return 'Tu acceso terminó. Tus datos están guardados.';
             return 'Tu plan' . ($nombre !== '' ? ' ' . $nombre : '') . ' venció el ' . $vence . '.';
     }
 }
@@ -128,7 +128,8 @@ function html_mi_plan_ios(array $liga): string
     $lim = function_exists('limites_liga') ? limites_liga($liga) : [];
     $cat = function_exists('catalogo_modulos') && function_exists('tipo_modulos') ? catalogo_modulos(tipo_modulos($liga)) : [];
     $act = function_exists('modulos_liga') ? modulos_liga($liga) : [];
-    $titulo = $plan ? (string)$plan['nombre'] : (!empty($liga['es_prueba']) ? 'Periodo de prueba' : 'Tu plan');
+    // (29 nov 2026) sin «Periodo de prueba»: en la demo dice «Tu cuenta»; con plan, el nombre sin la palabra «Plan»
+    $titulo = !empty($liga['es_prueba']) ? 'Tu cuenta' : ($plan ? (string)preg_replace('/^Plan\s+/iu', '', (string)$plan['nombre']) : 'Tu plan');
     $h = '<h1>⭐ Mi plan</h1><div class="rejilla-2" id="mi-plan-ios"><div class="tarjeta">'
         . '<h2 style="margin-top:0">' . e($titulo) . '</h2>'
         . '<p id="estado-plan-ios">' . e(texto_estado_ios($liga, $sus)) . '</p><ul>';

@@ -27,6 +27,9 @@ function fixture_pro_motivo(?array $liga, bool $publico = false): string
     if (!$publico && es_super()) return '';
     if (!$liga) return 'Elija primero una liga.';
     if (es_escuela($liga)) return 'El fixture imprimible y el esquema del campeonato son para ligas y campeonatos.';
+    if (en_app_ios() && (!empty($liga['es_demo']) || !empty($liga['es_prueba']) || estado_suscripcion($liga)['estado'] === 'prueba' || !modulo_activo($liga, 'fixture_pro'))) {
+        return 'El fixture completo para imprimir y el esquema del campeonato no están activos en esta cuenta.'; // (29 nov 2026) iPhone: sin «plan» ni «demo»
+    }
     if (!empty($liga['es_demo'])) return 'El fixture completo para imprimir y el esquema del campeonato son exclusivos del plan Profesional: no están en la demostración.';
     if (!empty($liga['es_prueba']) || estado_suscripcion($liga)['estado'] === 'prueba') {
         return 'El fixture completo para imprimir y el esquema del campeonato son exclusivos del plan Profesional: se activan al contratarlo (no están en la demo).';

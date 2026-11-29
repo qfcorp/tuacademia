@@ -153,15 +153,15 @@ chk('aviso-vence' in r.text and 'Datos para pagar' in r.text and '990001111' in 
 r = ios.get(B + 'admin.php')
 i = r.text.find('aviso-vence')
 bloque = r.text[i:r.text.find('</div>', i)] if i >= 0 else ''
-chk(limpio(r) and bloque != '' and 'vence en 3 días' in bloque, 'iPhone: el aviso dice cuándo vence')
+chk(limpio(r) and bloque != '' and 'termina en 3 días' in bloque and 'suscripci' not in bloque, 'iPhone: el aviso dice cuándo termina el acceso (sin «suscripción» ni «demo», 29 nov 2026)')
 chk(not prohibidos(r.text) and 'renueve' not in bloque and not PRECIO.search(bloque), 'iPhone: sin valor, «renueve», datos para pagar, botones ni WhatsApp %s' % prohibidos(r.text))
 php('q("UPDATE ligas SET vence = ?, es_prueba = 1 WHERE id = %s", [date("Y-m-d", strtotime("-2 days"))]);' % LIGA)
 r = web.get(B + 'admin.php')
 chk('Contratar mi plan' in r.text, 'sin TukanIOS: demo terminada con «Contratar mi plan»')
 r = ios.get(B + 'admin.php')
-chk(limpio(r) and 'Tu periodo de prueba terminó.' in r.text and not prohibidos(r.text), 'iPhone: «Tu periodo de prueba terminó.» sin contratar %s' % prohibidos(r.text))
+chk(limpio(r) and 'Tu acceso terminó.' in r.text and 'periodo de prueba' not in r.text and not prohibidos(r.text), 'iPhone: «Tu acceso terminó.» sin contratar ni «periodo de prueba» %s' % prohibidos(r.text))
 r = ios.get(B + 'admin.php?p=mi_plan')
-chk('Tu periodo de prueba terminó.' in r.text and not PRECIO.search(visible(r.text)) and not prohibidos(r.text), 'iPhone: Mi plan con la prueba terminada, neutro')
+chk('Tu acceso terminó.' in r.text and not PRECIO.search(visible(r.text)) and not prohibidos(r.text), 'iPhone: Mi plan con la prueba terminada, neutro')
 php('q("UPDATE ligas SET vence = ?, es_prueba = 0 WHERE id = %s", [date("Y-m-d", strtotime("-40 days"))]);' % LIGA)
 r = ios.get(B + 'admin.php')
 chk(limpio(r) and re.search(r'venció el \d{4}-\d{2}-\d{2}\.', r.text) and not prohibidos(r.text) and 'hasta renovar' not in r.text, 'iPhone: plan vencido con texto neutro (sin «hasta renovar»)')
@@ -291,7 +291,7 @@ ACADEMIA = php('echo PRODUCTO;') == 'academia'  # los PDF y algunos textos de la
 SIEMPRE = re.compile(r'\bUSD\b|contrat|Contrat|mejor(e|ar)\s+(su|el|de|mi)\s+plan|cambi(e|ar) de plan|\bplanes\b|Ver planes|pagos\.tukanec|cotizaci|Pedir este módulo|Solicitar este módulo|renueve|Renovar|renovar|Google Play|plux\.|payphone\.com|Recomiende y gane|meses de descuento|Solicite (una|su) demo|Pida su demo', re.I)
 DINERO = re.compile(r'\$\s?\d|\bprecio', re.I)
 # Frases neutras con «plan» que Apple aprobó en TuVocalía (informan, no venden)
-NEUTRAS = re.compile(r'Mi plan|Tu plan|Su plan( actual)? no incluye|Parámetros y plan|Plan y módulos encendidos|Plan (Escuela )?(Básico|Completo)|Periodo de prueba|\bplan(es)? de (clase|entrenamiento)', re.I)
+NEUTRAS = re.compile(r'Mi plan|Tu plan|Su plan( actual)? no incluye|Plan y módulos encendidos|\bplan(es)? de (clase|entrenamiento)', re.I)
 SOFTWARE = {'inicio', 'mi_plan', 'novedades', 'soporte', 'ayuda', 'ligas', 'demos', 'portales', 'escuela_config', 'avisos_padres', 'cargas', 'mis_datos', 'seguridad', 'usuarios', 'datos', 'indicadores'}
 
 

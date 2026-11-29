@@ -20,7 +20,7 @@ function areas_asistente(?array $liga): array
             'tienda' => ['🛍', 'Tienda', 'Ventas, uniformes e inventario.'],
             'formativas' => ['🏆', 'Club (divisiones formativas)', 'Partidos, convocatorias y notas del cuerpo técnico.'],
             'bitacora' => ['📜', 'Bitácora', 'Ver quién hizo cada cambio.'],
-            'config' => ['⚙️', 'Parámetros y plan', 'Datos de la escuela, Mi plan, protección de datos, subir datos desde Excel e indicadores.'],
+            'config' => ['⚙️', function_exists('en_app_ios') && en_app_ios() ? 'Parámetros' : 'Parámetros y plan', 'Datos de la escuela, Mi plan, protección de datos, subir datos desde Excel e indicadores.'],
         ];
     }
     return [
@@ -35,7 +35,7 @@ function areas_asistente(?array $liga): array
         'reservas' => ['🏟', 'Reservas de canchas', 'Reservas del público y su cobro.'],
         'olimpiadas' => ['🏅', 'Olimpiadas', 'Eventos multideportivos: disciplinas, delegaciones, deportistas, medallero y configuración.'], // (v37)
         'bitacora' => ['📜', 'Bitácora', 'Ver quién hizo cada cambio.'],
-        'config' => ['⚙️', 'Parámetros y plan', 'Datos de la liga, canchas, reglas, Mi plan, protección de datos, subir datos desde Excel e indicadores.'],
+        'config' => ['⚙️', function_exists('en_app_ios') && en_app_ios() ? 'Parámetros' : 'Parámetros y plan', 'Datos de la liga, canchas, reglas, Mi plan, protección de datos, subir datos desde Excel e indicadores.'],
     ];
 }
 

@@ -59,6 +59,14 @@ function enmascarar_documento(string $d): string
 /** Formularios que registran autorizaciones (para filtrar y mostrar). */
 function formularios_consentimiento(): array
 {
+    if (function_exists('en_app_ios') && en_app_ios()) { // (29 nov 2026) iPhone (Apple 3.1.1): sin «Solicitud de demo», registro de negocios ni vendedores de Tukán
+        return array_diff_key(formularios_consentimiento_todos(), array_flip(['demo', 'registro', 'vendedor']));
+    }
+    return formularios_consentimiento_todos();
+}
+
+function formularios_consentimiento_todos(): array
+{
     return [
         'jugador' => 'Jugador inscrito', 'delegado_jugador' => 'Jugador inscrito por el delegado', 'importacion' => 'Importación desde Excel',
         'alumno' => 'Alumno de escuela', 'inscripcion_escuela' => 'Inscripción en línea (escuela)', 'inscripcion_equipo' => 'Inscripción de equipo (público)',

@@ -48,7 +48,7 @@ if (es_post()) {
     }
     if ($accion === 'entradas') {
         // (v28) Venta de entradas: todo opcional, con casillas
-        if (!modulo_activo($liga, 'entradas')) throw new RuntimeException('Su plan no incluye la venta de entradas.');
+        if (!modulo_activo($liga, 'entradas')) throw new RuntimeException(texto_app_ios('Su plan no incluye la venta de entradas.', 'La venta de entradas no está activa en esta cuenta.'));
         $num = fn(string $k) => max(0, min(30, round((float)str_replace(',', '.', post($k)), 2)));
         q('UPDATE ligas SET entradas_activas = ?, entradas_tarjeta = ?, entradas_transferencia = ?, entradas_parqueo = ?, entradas_iva = ?, entradas_municipal = ?, entradas_condiciones = ? WHERE id = ?', [
             post('entradas_activas') === '1' ? 1 : 0, post('entradas_tarjeta') === '1' ? 1 : 0, post('entradas_transferencia') === '1' ? 1 : 0, post('entradas_parqueo') === '1' ? 1 : 0,

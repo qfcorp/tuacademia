@@ -1,6 +1,6 @@
 # Bloc de notas — TuAcademia (nombre provisional)
 
-Para Dimitry. Escrito en español sencillo. Última actualización: 25 de noviembre de 2026 (ver **App de iPhone, segunda parte: el superadministrador y todas las pantallas**, al final; y **Súper usuario por el login normal**).
+Para Dimitry. Escrito en español sencillo. Última actualización: 29 de noviembre de 2026 (ver **App de iPhone, tercera parte: sin plan, demo ni periodo de prueba**, al final; antes: **App de iPhone, segunda parte** y **Súper usuario por el login normal**).
 
 ---
 
@@ -689,3 +689,22 @@ alumnos (Pagos, pensiones, Tienda, Contabilidad, Factura electrónica, rol de pa
 - Antes: el súper entraba y saltaba directo a la lista «Academias». Ahora `admin.php` le muestra el Inicio gráfico (`app/admin/inicio.php`): saludo, 4 cifras (clientes activos, demos nuevas, pagos por revisar, tickets) y **botones grandes** a cada sección de Superadministrador (`html_botones_inicio('botones-super')`: 3 columnas en celular, 6 en escritorio). El menú lateral tiene «Inicio» arriba. Kit común sin tocar; cache-bust `estilo.css?v=333`.
 - Pruebas: `TA_PUERTO=9350 TA_SIM=9351 bash pruebas/v38/reiniciar.sh` y `TA_PUERTO=9350 python3 pruebas/identidad_grafica/prueba_identidad.py` (40 OK). Sin desplazamiento lateral a 390 px.
 - Servidor: `cd $HOME/tuacademia && git pull && cd $HOME && sudo bash tuacademia/vps/vps/vps_2_codigo.sh`. Misma mejora hecha en TuVocalía.
+
+## App de iPhone, tercera parte: sin plan, demo ni periodo de prueba (29 nov 2026, igual que TuGym y TuCondominio)
+Regla 3.1.1 de Apple y del dueño: en la app de iPhone (`en_app_ios()`) NO se ve NADA de planes, precios de Tukán, demo, periodo de prueba ni
+enlaces para pedir demo o comprar. Lo que la academia cobra a SUS alumnos (pensiones, tienda, paquetes) sí se ve.
+- Barra de arriba: solo «TuAcademia · Academia de …» (sin «· Demo» ni «· Plan …») — `tk_linea_plan()` en `app/layout.php`.
+- Tira de la demo: «⏳ Su acceso termina en N días (dd/mm).» (sin «Demo», «Su demo dura…» ni botón) — `html_tarjeta_demo()`; aviso de
+  vencimiento: «⏰ Su acceso a TuAcademia termina en N días» (sin «demo» ni «suscripción») — `html_aviso_vencimiento()`.
+- Mi plan en el iPhone: «Tu cuenta está activa hasta el …» en la demo (antes «Tu periodo de prueba…»), título «Tu cuenta» o el nombre del plan sin
+  «Plan»; demo terminada: «Tu acceso terminó. Tus datos están guardados.» — `app/app_ios.php`.
+- «Su plan no incluye …» / «Esta función no está disponible durante el periodo de prueba» / «En las cuentas pagadas…» → «… no está activo en
+  esta cuenta» (admin.php, `motivo_solo_pagadas`, `exigir_modulo_panel`, avisos a padres, parámetros, entradas, planificación, fixture
+  completo, portales). Menú «Parámetros» (sin «y plan»). Ayuda: sin el WhatsApp de ventas y sin «mientras prueba su demo». Protección de datos:
+  sin «Solicitud de demo», registro ni vendedores en la lista de formularios.
+- Prueba nueva: `pruebas/app_iphone/prueba_ios_estricta.py` (después de `bash pruebas/v38/reiniciar.sh`): recorre todos los enlaces
+  `admin.php?p=…` de la academia en demo, la de por vencer y la de demo terminada con «TukanIOS» y falla si sale plan, demo, periodo de prueba,
+  precios de Tukán, «Solicitar» o cómo comprar (15/15). `prueba_app_iphone.py` actualizada (113/113). Las demás: demos_auto 98, identidad 40,
+  módulos 108, cancelar plan 11, usuarios 43, app Android 73, central v2 394, recorrido 0 páginas con error; prueba_academia 258/259 y prueba_ia
+  con 1 falla del manual, las dos ya estaban así en main.
+- Servidor: `cd $HOME/tuacademia && git pull && cd $HOME && sudo bash tuacademia/vps/vps/vps_2_codigo.sh` (no toca la base).

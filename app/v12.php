@@ -159,7 +159,7 @@ function exigir_modulo_portal(?array $liga, string $m): void
     if (!$liga || modulo_activo($liga, $m)) return;
     http_response_code(403);
     cabecera_publica('No disponible', $liga);
-    echo '<div class="tarjeta login"><h1>No disponible</h1><p>El plan de <b>' . e($liga['nombre']) . '</b> no incluye <b>' . e(nombre_modulo($m)) . '</b>. Comuníquese con la liga o escuela.</p></div>';
+    echo '<div class="tarjeta login"><h1>No disponible</h1><p>' . (en_app_ios() ? '<b>' . e(nombre_modulo($m)) . '</b> no está activo en <b>' . e($liga['nombre']) . '</b>' : 'El plan de <b>' . e($liga['nombre']) . '</b> no incluye <b>' . e(nombre_modulo($m)) . '</b>') . '. Comuníquese con la liga o escuela.</p></div>'; // (29 nov 2026) iPhone: sin «plan»
     pie_publico();
     exit;
 }

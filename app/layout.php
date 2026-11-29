@@ -51,7 +51,7 @@ function cabecera_admin(string $titulo): void
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($titulo) ?> · Panel <?= e(marca()) ?></title>
 <link rel="stylesheet" href="assets/tukan-ui.css?v=1">
-<link rel="stylesheet" href="assets/estilo.css?v=332">
+<link rel="stylesheet" href="assets/estilo.css?v=333">
 <?= tk_color_programa() ?>
 <meta name="robots" content="noindex">
 <?= cabecera_app() ?>
@@ -162,7 +162,7 @@ function cabecera_publica(string $titulo, ?array $liga = null): void
 <title><?= e($titulo) ?></title>
 <?= etiqueta_base() ?>
 <?php if (!$liga): // (10 nov 2026) sitio del programa (solicitar demo, registro): kit común con el color del programa; la página de la liga no lo usa ?><link rel="stylesheet" href="assets/tukan-ui.css?v=1"><?php endif; ?>
-<link rel="stylesheet" href="assets/estilo.css?v=332">
+<link rel="stylesheet" href="assets/estilo.css?v=333">
 <?= !$liga ? tk_color_programa() : '' ?>
 <meta property="og:title" content="<?= e($titulo) ?>">
 <?= html_metas_compartir($titulo, $liga) // (v33) descripción, imagen y dirección para buscadores y WhatsApp ?>

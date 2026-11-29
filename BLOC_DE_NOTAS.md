@@ -684,3 +684,8 @@ alumnos (Pagos, pensiones, Tienda, Contabilidad, Factura electrónica, rol de pa
 - Reglas: la clave de un usuario de cliente (liga o escuela) NUNCA se manda al panel (solo se consulta cuando el correo no existe o es de un superadministrador); un correo de cliente nunca se vuelve superadministrador. Con `TUKAN_SOLO_CENTRAL=1` el súper local con su clave sola sigue bloqueado, pero con clave y código del Panel entra (así sirve en la app).
 - Sirve igual en TuVocalía (mismo código). Pruebas: `pruebas/tukan_central/prueba_super_login.py` (30; panel de mentira `panel_super_simulado.php`; base nueva con `pruebas/v38/reiniciar.sh`). `prueba_central.py` (125) y `prueba_usuarios.py` (43) siguen bien.
 - **Falta:** poner en el servidor el `location = /super_api.php` en nginx del Panel Central (los servidores ya instalados lo necesitan a mano) y desplegar primero el Panel Central. La app no se recompila.
+
+## Inicio gráfico del superadministrador (29 nov 2026, pedido de Dimitry)
+- Antes: el súper entraba y saltaba directo a la lista «Academias». Ahora `admin.php` le muestra el Inicio gráfico (`app/admin/inicio.php`): saludo, 4 cifras (clientes activos, demos nuevas, pagos por revisar, tickets) y **botones grandes** a cada sección de Superadministrador (`html_botones_inicio('botones-super')`: 3 columnas en celular, 6 en escritorio). El menú lateral tiene «Inicio» arriba. Kit común sin tocar; cache-bust `estilo.css?v=333`.
+- Pruebas: `TA_PUERTO=9350 TA_SIM=9351 bash pruebas/v38/reiniciar.sh` y `TA_PUERTO=9350 python3 pruebas/identidad_grafica/prueba_identidad.py` (40 OK). Sin desplazamiento lateral a 390 px.
+- Servidor: `cd $HOME/tuacademia && git pull && cd $HOME && sudo bash tuacademia/vps/vps/vps_2_codigo.sh`. Misma mejora hecha en TuVocalía.

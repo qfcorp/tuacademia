@@ -32,6 +32,10 @@ function menu_panel(): array
     if ($liga) {
         $g['inicio'] = ['titulo' => 'Resumen', 'ico' => '🏠', 'items' => [$it('admin.php', 'Resumen', '🏠', ['inicio', 'escuela_inicio'], 'Lo más importante de hoy', 0, true)]];
     }
+    // (29 nov 2026) El superadministrador también tiene su Inicio gráfico (botones grandes), igual que los demás programas Tukán
+    if (!$liga && es_super()) {
+        $g['inicio'] = ['titulo' => 'Inicio', 'ico' => '🏠', 'items' => [$it('admin.php', 'Inicio', '🏠', ['inicio'], 'Su panel de superadministrador', 0, true)]];
+    }
     // (v28) Cuenta de una FEDERACIÓN: su panel de ligas afiliadas primero
     if ($liga && es_federacion($liga) && puede('config')) {
         $np = (int)valor("SELECT COUNT(*) FROM ligas WHERE federacion_id = ? AND federacion_estado = 'pendiente'", [$liga['id']]);
@@ -242,9 +246,9 @@ function html_accesos_rapidos(): string
 }
 
 /** Botones grandes del Resumen, agrupados como el menú (sin «Resumen» ni «Mi cuenta»). */
-function html_botones_inicio(): string
+function html_botones_inicio(string $clase = ''): string
 {
-    $h = '<div class="botones-inicio no-imprimir">';
+    $h = '<div class="botones-inicio no-imprimir' . ($clase !== '' ? ' ' . $clase : '') . '">';
     foreach (menu_panel() as $id => $gr) {
         if (in_array($id, ['inicio', 'cuenta'], true)) continue;
         $h .= '<section><h2 class="botones-titulo">' . $gr['ico'] . ' ' . e($gr['titulo']) . '</h2><div class="botones-rejilla">';

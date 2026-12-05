@@ -51,6 +51,9 @@ function diccionario(string $idioma): array
     if (!isset($d[$idioma])) {
         $f = APP_DIR . '/idiomas/' . $idioma . '.php';
         $d[$idioma] = is_file($f) ? (array)(include $f) : [];
+        // (4 dic 2026) Avisos de Tukán, en su propio archivo; lo ya traducido en el diccionario principal manda
+        $x = APP_DIR . '/idiomas/avisos_tukan.php';
+        if ($d[$idioma] && is_file($x)) $d[$idioma] += (array)((include $x)[$idioma] ?? []);
     }
     return $d[$idioma];
 }

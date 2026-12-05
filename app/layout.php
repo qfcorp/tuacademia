@@ -65,6 +65,7 @@ function cabecera_admin(string $titulo): void
   </div>
   <div class="tk-usuario">
     <?= tc_enlace_volver() // (Tukán Central) «← Panel Tukán» si la sesión vino del panel central ?>
+    <?= tukan_avisos_html() // (4 dic 2026) Avisos de Tukán: campanita 🔔 solo para administradores ?>
     <?= html_selector_idioma('idioma-panel') // (v28) ?>
     <?php if ($u): ?>
     <span class="tk-nombre">👤 <?= e((string)$u['nombre']) ?></span><span class="tk-rol"><?= e(es_super() ? 'Súper' : nombre_perfil(perfil_actual())) ?></span><a class="tk-salir" href="admin.php?p=salir">Salir</a>

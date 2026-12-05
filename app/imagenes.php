@@ -469,7 +469,7 @@ function img_plan(array $pl)
     // Módulos (dos columnas)
     $y = 610;
     texto($img, 'INCLUYE', 22, 70, $y, $amarillo, 'bold');
-    $mods = modulos_sistema($pl['tipo_cuenta'] === 'ambos' ? '' : $pl['tipo_cuenta']);
+    $mods = modulos_a_la_venta($pl['tipo_cuenta'] === 'ambos' ? '' : $pl['tipo_cuenta']);
     $mp = modulos_plan($pl);
     $base = $pl['tipo_cuenta'] === 'escuela' ? ['Alumnos, grupos y asistencia', 'Mensualidades y recibos'] : ['Fixture y sorteo automático', 'Tabla, goleadores y tarjetas', 'Página pública de la liga'];
     $lineas = array_merge(array_map(fn($f) => [true, $f], $base), array_map(fn($k) => [in_array($k, $mp, true), $mods[$k][1]], array_keys($mods)));

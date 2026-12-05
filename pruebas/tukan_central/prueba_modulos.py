@@ -110,8 +110,9 @@ for archivo, buscar in [('app/avisos.php', "modulo_activo($liga, 'avisos')"), ('
 cat = pj('catalogo_modulos()')
 chk(set(cat) == mods_sis, 'catálogo: tiene todos los módulos del sistema')
 FUERA = pj('modulos_fuera_de_planes()')
-chk(all(isinstance(x['precio_mensual'], (int, float)) and (x['precio_mensual'] > 0 or x['id'] in FUERA) and x['grupo'] in pj('grupos_modulos()') and all(d in cat for d in x['depende_de']) for x in cat.values()),
-    'catálogo: precio, grupo y dependencias válidas en cada módulo (el Asistente IA: precio 0, por cotización)')
+INCL = pj('modulos_incluidos_siempre()')   # (4 dic 2026) Avisos de Tukán: sin precio, en todos los planes
+chk(all(isinstance(x['precio_mensual'], (int, float)) and (x['precio_mensual'] > 0 or x['id'] in FUERA or x['id'] in INCL) and x['grupo'] in pj('grupos_modulos()') and all(d in cat for d in x['depende_de']) for x in cat.values()),
+    'catálogo: precio, grupo y dependencias válidas en cada módulo (el Asistente IA: precio 0, por cotización; Avisos de Tukán: precio 0, en todos los planes)')
 chk(FUERA == ['asistente_ia', 'facturacion'] and cat.get('asistente_ia', {}).get('grupo') == 'extras' and cat.get('facturacion', {}).get('grupo') == 'extras' and not {'asistente_ia', 'facturacion'} & set(pj('modulos_plan(null)')), 'catálogo: «Asistente IA» y «Factura electrónica con TuFactura» en Extras y fuera de los planes')
 chk(all(k not in pj('dependencias_modulo("' + k + '", catalogo_modulos())') for k in cat), 'catálogo: sin círculos de dependencias')
 r = php('try { guardar_catalogo_modulos([["id" => "reservas", "depende_de" => ["finanzas"]], ["id" => "finanzas", "depende_de" => ["reservas"]]], [], "prueba"); echo "guardo"; } catch (RuntimeException $e) { echo "no: ", $e->getMessage(); }')
@@ -320,7 +321,7 @@ else:
         'planes (10 nov 2026, marca planes_1299_25): Básico $12,99/$64,95/$129,90 con 3 módulos a elegir y $5 cada uno más; Completo $25/$125/$250 con todo y el Asistente IA')
     chk(pj("valor(\"SELECT COUNT(*) FROM planes WHERE activo = 1 AND tipo_cuenta IN ('escuela', 'ambos')\")") == 2, 'planes: solo dos planes visibles (Básico y Completo)')
     chk(pj('catalogo_modulos("escuela")')['asistente_ia']['precio_mensual'] == 5, 'Asistente IA: $5 al mes (antes $0 por cotización)')
-    chk(pj('modulos_plan(fila("SELECT * FROM planes WHERE id = ' + PB + '"))') == [], 'Básico: el plan no trae módulos (planes.modulos = «-»): el cliente los elige')
+    chk(pj('modulos_plan(fila("SELECT * FROM planes WHERE id = ' + PB + '"))') == ['avisos_tukan'], 'Básico: el plan no trae módulos de venta (planes.modulos = «-»; solo Avisos de Tukán, que va en todos): el cliente los elige')
     # --- la migración, una sola vez, con cuentas que ya existían ---
     # (la marca se borra recién al correr la migración: si no, la primera conexión la corre sola antes de crear las cuentas)
     php("q(\"" + BASICO_VIEJO + "\"); q('UPDATE planes SET precio_mensual = 19, precio_semestral = 95, precio_anual = 190 WHERE id = " + PB + "');"

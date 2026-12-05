@@ -11,7 +11,7 @@ if (!$pl) {
 $ops = opciones_precio($pl);
 $mp = modulos_plan($pl);
 $tipo = $pl['tipo_cuenta'] === 'escuela' ? 'escuela' : 'liga';
-$mods = modulos_sistema($pl['tipo_cuenta'] === 'ambos' ? '' : $pl['tipo_cuenta']);
+$mods = modulos_a_la_venta($pl['tipo_cuenta'] === 'ambos' ? '' : $pl['tipo_cuenta']);
 $incluye = array_intersect_key($mods, array_flip($mp));
 $no = array_diff_key($mods, array_flip($mp));
 $extras = array_filter(array_map('trim', explode("\n", $pl['descripcion'])));

@@ -8,8 +8,8 @@ if (es_post()) {
     $accion = post('accion');
     if ($accion === 'guardar') {
         if (mb_strlen(post('nombre')) < 2) throw new RuntimeException('Escriba el nombre del plan.');
-        $mods_plan = array_values(array_diff(array_keys(modulos_sistema()), modulos_fuera_de_planes())); // (21 oct 2026) «*» = los de siempre; el Asistente IA se nombra aparte
-        $mods = array_values(array_intersect(array_keys(modulos_sistema()), (array)($_POST['modulos'] ?? [])));
+        $mods_plan = array_values(array_diff(array_keys(modulos_a_la_venta()), modulos_fuera_de_planes())); // (21 oct 2026) «*» = los de siempre; el Asistente IA se nombra aparte
+        $mods = array_values(array_intersect(array_keys(modulos_a_la_venta()), (array)($_POST['modulos'] ?? [])));
         $slug = slugify(post('slug') !== '' ? post('slug') : post('nombre'));
         if (fila('SELECT id FROM planes WHERE slug = ? AND id <> ?', [$slug, (int)post('id')])) $slug .= '-' . random_int(2, 99);
         $d = [
@@ -60,7 +60,7 @@ cabecera_admin('Planes');
     <tr><td><b><?= e($pl['nombre']) ?></b><?= $pl['destacado'] ? ' <span class="etiqueta verde">recomendado</span>' : '' ?><br><small class="suave"><?= e($para[$pl['tipo_cuenta']] ?? '') ?></small></td>
       <?php foreach (['mensual', 'trimestral', 'semestral', 'anual'] as $k): ?><td class="num"><?= isset($o[$k]) ? dinero($o[$k]['precio']) . ($o[$k]['gratis'] ? '<br><small class="suave">' . texto_ahorro($o[$k]['gratis']) . '</small>' : '') : '—' ?></td><?php endforeach; ?>
       <td style="white-space:normal;font-size:.85rem"><?= e(implode(' · ', textos_limites_plan($pl))) ?></td>
-      <td class="num"><?= count(modulos_plan($pl)) ?>/<?= count(modulos_sistema()) ?><?= modulos_elegir_plan($pl) ? '<br><small class="suave">+ ' . modulos_elegir_plan($pl) . ' a elegir · cada uno más ' . (precio_modulo_extra_plan($pl) === null ? 'precio del catálogo' : dinero(precio_modulo_extra_plan($pl))) . '</small>' : '' ?></td><td class="num"><?= (int)$pl['n_ligas'] ?></td>
+      <td class="num"><?= count(array_diff(modulos_plan($pl), modulos_incluidos_siempre())) ?>/<?= count(modulos_a_la_venta()) ?><?= modulos_elegir_plan($pl) ? '<br><small class="suave">+ ' . modulos_elegir_plan($pl) . ' a elegir · cada uno más ' . (precio_modulo_extra_plan($pl) === null ? 'precio del catálogo' : dinero(precio_modulo_extra_plan($pl))) . '</small>' : '' ?></td><td class="num"><?= (int)$pl['n_ligas'] ?></td>
       <td><?= $pl['activo'] ? 'Visible' : '<span class="etiqueta gris">Oculto</span>' ?></td>
       <td class="acciones"><a class="btn btn-sec btn-chico" href="admin.php?p=planes&amp;editar=<?= (int)$pl['id'] ?>#form">Editar</a>
         <a class="btn btn-sec btn-chico" target="_blank" href="<?= e(url_plan($pl)) ?>">Folleto</a>
@@ -97,7 +97,7 @@ cabecera_admin('Planes');
     <h3>🧩 Módulos incluidos</h3>
     <p class="ayuda">Lo básico (<?= e(implode(', ', array_slice(funciones_base(), 0, 5))) ?>…) viene en todos los planes. Marque los módulos que trae este plan:</p>
     <div class="rejilla-modulos">
-      <?php foreach (modulos_sistema() as $k => [$ico, $nom, $tipo, $desc]): ?>
+      <?php foreach (modulos_a_la_venta() as $k => [$ico, $nom, $tipo, $desc]): ?>
         <label class="check modulo-check" style="font-weight:400" title="<?= e($desc) ?>"><input type="checkbox" name="modulos[]" value="<?= e($k) ?>" <?= in_array($k, $mods_v, true) ? 'checked' : '' ?>> <?= $ico ?> <b><?= e($nom) ?></b> <small class="suave"><?= $tipo === 'liga' ? '(ligas)' : ($tipo === 'escuela' ? '(escuelas)' : '') ?></small></label>
       <?php endforeach; ?>
     </div>

@@ -4,6 +4,7 @@
  * Dirección: /admin.php
  */
 require __DIR__ . '/../app/bootstrap.php';
+tukan_avisos_iniciar(); // (4 dic 2026) Avisos de Tukán: atiende ?tukan_avisos=lista|evento (JSON) y termina; va ANTES de csrf_verificar() (usa su propio csrf)
 
 $p = get('p', 'inicio');
 $validas = ['login', 'salir', 'inicio', 'ligas', 'usuarios', 'clave', 'config', 'equipos', 'equipo', 'jugador', 'torneos', 'torneo', 'partido', 'planilla',

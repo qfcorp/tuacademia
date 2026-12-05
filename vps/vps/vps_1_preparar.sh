@@ -6,7 +6,7 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 [ "$(id -u)" = "0" ] || { rojo "Ejecute con sudo: sudo bash $0"; exit 1; }
 
 paso "1/5 Carpetas"
-mkdir -p "$DESTINO/data/sesiones" "$DESTINO/public/uploads" "$RESPALDOS" "$OPT"
+mkdir -p "$DESTINO/data/sesiones" "$DESTINO/data/avisos" "$DESTINO/public/uploads" "$RESPALDOS" "$OPT"
 chown -R www-data:www-data "$DESTINO" "$RESPALDOS"
 chmod 770 "$DESTINO/data" "$RESPALDOS"
 verde "$DESTINO y $RESPALDOS listos (los dos entran solos en el respaldo nocturno del VPS, que copia /var/www)."

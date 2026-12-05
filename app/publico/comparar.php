@@ -2,7 +2,7 @@
 /* (v12) TABLA COMPARATIVA: todos los planes lado a lado, función por función.  /comparar  (?para=escuelas) */
 $tipo = es_academia() || get('para') === 'escuelas' ? 'escuela' : 'liga'; // (TuAcademia) solo academias
 $planes = array_values(array_filter(filas("SELECT * FROM planes WHERE activo = 1 AND tipo_cuenta IN ('ambos', ?) ORDER BY orden, precio_mensual", [$tipo]), fn($p) => opciones_precio($p)));
-$mods = modulos_sistema($tipo);
+$mods = modulos_a_la_venta($tipo);
 $celda = fn(bool $si) => $si ? '<span class="comp-si">✓</span>' : '<span class="comp-no">—</span>';
 cabecera_publica('Comparar planes · ' . marca());
 ?>

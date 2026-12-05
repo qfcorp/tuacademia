@@ -85,7 +85,7 @@ if ($ver_escuelas) {
 }
 $tipo_vista = $ver_escuelas ? 'escuela' : 'liga';
 $planes_vista = array_values(array_filter($planes, fn($pl) => in_array($pl['tipo_cuenta'], ['ambos', $tipo_vista], true) && opciones_precio($pl)));
-$mods_vista = modulos_sistema($tipo_vista); // (v16.1) textos propios para escuelas
+$mods_vista = modulos_a_la_venta($tipo_vista); // (v16.1) textos propios para escuelas
 ?>
 <nav class="nav-venta"><div class="barra-in">
   <a href="#beneficios">Beneficios</a><a href="#como-funciona">Cómo funciona</a><a href="#planes">Planes</a><a href="#modulos">Módulos</a><a href="#cobros">Cobros con tarjeta</a><a href="#preguntas">Preguntas</a>

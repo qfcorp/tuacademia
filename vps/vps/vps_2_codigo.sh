@@ -23,7 +23,7 @@ if [ -d "$DESTINO/app" ]; then
   tar -czf "$RESPALDOS/codigo_antes_$(date +%Y%m%d_%H%M%S).tar.gz" --exclude=public/uploads -C "$DESTINO" app public 2>/dev/null
   amarillo "Respaldo del programa anterior en $RESPALDOS"
 fi
-mkdir -p "$DESTINO/data/sesiones" "$DESTINO/public/uploads"
+mkdir -p "$DESTINO/data/sesiones" "$DESTINO/data/avisos" "$DESTINO/public/uploads"
 rm -rf "$DESTINO/app.nuevo"; cp -r "$T/app" "$DESTINO/app.nuevo"
 rm -f "$DESTINO/app.nuevo/config.php"; [ -f "$DESTINO/app/config.php" ] && cp -a "$DESTINO/app/config.php" "$DESTINO/app.nuevo/"
 rm -rf "$DESTINO/app.viejo"; [ -d "$DESTINO/app" ] && mv "$DESTINO/app" "$DESTINO/app.viejo"

@@ -49,6 +49,9 @@ function modulos_sistema_base(): array
         'fixture_pro' => ['🗺️', 'Fixture imprimible y esquema del campeonato', 'liga', 'El fixture completo de cada campeonato en PDF (con resultados o en blanco para llenar a mano) y el esquema de todo el torneo desde el primer día: grupos, jornadas y la llave de la fase final con los cruces (1° Grupo A vs 2° Grupo B), que se llenan solos con los clasificados.'],
         'publico' => ['🤝', 'Patrocinadores y público', 'liga', 'Banners de patrocinadores con reporte de vistas, votación del público, polla de pronósticos y widget para su página web.'],
         'reservas' => ['🏟', 'Reserva de canchas', 'liga', 'El público reserva sus canchas por horas desde el celular y el cobro entra a finanzas.'],
+        // (4 dic 2026) Avisos de Tukán: lo que Dimitry escribe en el Panel Tukán Central llega a los administradores (ventana al entrar + campanita 🔔). Sin precio, en todos los planes
+        // (modulos_incluidos_siempre() de app/avisos_tukan.php); se apaga por cuenta. No es el módulo «avisos» (Telegram).
+        'avisos_tukan' => ['🔔', 'Avisos de Tukán', 'ambos', 'Las novedades, promociones y recordatorios de Tukán Software llegan a los administradores en una ventana al entrar (una por día) y en la campanita. Va en todos los planes y no cuesta; se puede apagar.'],
         'avisos' => ['📲', 'Avisos por Telegram', 'ambos', 'Programación, resultados, suspensiones, pagos y vencimientos llegan solos al celular de delegados, árbitros, profesores y directivos.'],
         'pagos_tarjeta' => ['💳', 'Cobros con tarjeta', 'ambos', 'Sus equipos y familias le pagan con tarjeta de crédito o débito desde su celular; el sistema aplica el pago, emite el recibo y usted ve todo en su reporte de pagos.'],
         'dominio' => ['🌐', 'Dominio propio', 'ambos', 'Su página con su propia dirección (www.suliga.com) en vez de tuacademia.tukanec.com/su-liga.'],
@@ -120,7 +123,8 @@ function modulos_plan(?array $pl): array
     $m = trim((string)($pl['modulos'] ?? '*'));
     $lista = $m === '' ? ['*'] : array_map('trim', explode(',', $m));
     if (in_array('*', $lista, true)) return array_values(array_merge($todos, array_intersect(modulos_fuera_de_planes(), $lista)));
-    return array_values(array_intersect(array_keys(modulos_sistema()), $lista));
+    // (4 dic 2026) los de modulos_incluidos_siempre() (Avisos de Tukán) van en TODO plan, aunque su lista sea corta o '-'
+    return array_values(array_unique(array_merge(array_intersect(array_keys(modulos_sistema()), $lista), modulos_incluidos_siempre())));
 }
 
 /**

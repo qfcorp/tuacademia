@@ -5,7 +5,7 @@ $planes = filas("SELECT * FROM planes WHERE activo = 1 AND tipo_cuenta IN ('escu
 $planes_vista = array_values(array_filter($planes, fn($pl) => opciones_precio($pl)));
 $wa = telefono_wa((string)ajuste('ventas_whatsapp'));
 $enlace_wa = $wa ? 'https://wa.me/' . $wa . '?text=' . rawurlencode('Hola, quiero información de ' . marca() . ' para mi academia') : '';
-$mods_vista = modulos_sistema('escuela');
+$mods_vista = modulos_a_la_venta('escuela');
 cabecera_publica(marca() . ' · Sistema para academias de baile, música, natación y deportes');
 
 $para = [

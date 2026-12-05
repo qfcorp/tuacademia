@@ -730,3 +730,17 @@ enlaces para pedir demo o comprar. Lo que la academia cobra a SUS alumnos (pensi
 - NO se tradujeron a propósito: datos de demostración y semillas de `db.php` (cursos, tests, ejercicios, nombres de alumnos), claves técnicas, nombres propios.
 - **Pendiente**: francés, portugués e italiano siguen con los textos que ya tenían (los ~1.650 nuevos solo están en inglés); textos de PDF/correos; app Android: es un TWA y el nombre «TuAcademia» no cambia, no hay `strings.xml` con texto en español que traducir (el texto de la ficha de Google Play sigue en español, `android/tienda/ficha_google_play.md`).
 - Resultado de pruebas: prueba_academia 259/259, prueba_idiomas 18/18, recorrido en inglés sin errores PHP (el «Notice:» que marca el recorrido en `/manual/*` es la palabra inglesa «Notice:» del manual traducido, no un error).
+
+
+---
+
+## 4 dic 2026 — Avisos de Tukán (ventana al entrar + campanita 🔔 para administradores)
+- Se conectó el módulo de **Avisos de Tukán** (mensajes que Dimitry escribe en Tukán Central → Más → Avisos): una ventana al entrar (máximo **una por día**) y la campanita 🔔 con todos los avisos. Mismo diseño del piloto TuVocalía (que es el programa hermano) y TuFlota.
+- Solo los **administradores** (rol liga, perfil admin). No lo ven: otros perfiles, árbitros, súper (ni mirando una cuenta), cuentas demo ni la app de iPhone.
+- **Módulo `avisos_tukan`** sin precio, en todos los planes (`modulos_incluidos_siempre()` en `app/avisos_tukan.php`: también en planes con lista corta o «-», como el Básico), fuera de las listas de venta (`modulos_a_la_venta()`: landing, comparar, plan, editor de planes, imagen del plan). Se apaga por cuenta. El módulo `avisos` de siempre sigue siendo Telegram.
+- Archivos nuevos: `app/tukan_avisos.php` (copia SIN cambios de `tukan-central/compartido/`, versión 1), `app/avisos_tukan.php`, `app/idiomas/avisos_tukan.php` (en, fr, pt, it; se carga desde `diccionario()`), `pruebas/avisos_tukan/`. Tocados: `bootstrap.php`, `layout.php`, `idioma.php`, `v12.php`, `modulos_catalogo.php`, `admin/planes.php`, `publico/*`, `imagenes.php`, `public/admin.php` (`tukan_avisos_iniciar()` ANTES del CSRF y del idioma).
+- Instalación: `vps_1_preparar.sh` y `vps_2_codigo.sh` crean `data/avisos` (dueño www-data). El conector sale de `data/tukan_central.env` (ya lo escribe `conectar_central.sh`).
+- Pruebas: `bash pruebas/avisos_tukan/prueba_avisos.sh` (Chromium real + Central de prueba, 47/47); `prueba_modulos.py` 108/108 y `prueba_central_v2.py` 394/394 (se ajustaron: el plan Básico ahora trae `avisos_tukan`); `prueba_idiomas.php` 18/18.
+- Manuales: sección en el manual de academias (cap. 15, PDF de 34 páginas regenerado con `pdf.py`, sin recapturar) y en los manuales de ligas y escuelas (5 idiomas). La presentación no cambia (no es un módulo que se venda).
+- Se sincronizó `docs/manual/manual.html` con `app/manuales/academia.html` (le faltaba la línea de clientes del exterior sin IVA).
+- **No probado**: modo `producto=ligas` de TuAcademia con avisos (solo modo academia); en el servidor real no se probó (no se despliega); los manuales de ligas/escuelas en PDF no se regeneran aquí (no hay generador en este repo).

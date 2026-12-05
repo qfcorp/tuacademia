@@ -73,3 +73,16 @@ Disciplinas, Embudo, Ajustes, Cobros, Recomiende y gane ni Google Play (`PAGINAS
 (planes y precios); `ver_precios_software()` = no. Novedades, tickets «Pagos, plan o factura», bitácora, Parámetros, login, manual (nota de la demo,
 PDF) y Ayuda IA sin nada del plan del software (`ios_filtrar_novedades()`, `ios_bitacora_oculta()`, `ios_limpiar_manual()`).
 Prueba → **113/113** (revisión estricta de todas las pantallas del dueño y del súper, y la misma revisión en la web encuentra los precios).
+
+## Avisos de Tukán (4 dic 2026)
+Tukán Software manda avisos (novedad, promoción, recordatorio, urgente) desde **Tukán Central** (Más → Avisos). Aquí los ven **solo los administradores** de la academia, escuela o liga:
+- **Ventana al entrar**: como máximo **una por día** por administrador. Los urgentes no se cierran hasta tocar «Entendido».
+- **Campanita 🔔** en la barra de arriba, con el número de avisos sin leer, y una franja para los recordatorios.
+- Si Central no responde, el programa sigue igual que siempre (la consulta la hace el JavaScript con tiempos cortos).
+- No se muestra a profesores, delegados, árbitros, perfiles de solo consulta, cuentas demo, el superadministrador mirando una cuenta, ni dentro de la app de iPhone (regla 3.1.1 de Apple; se cambia en `avisos_tukan_admin()`).
+- **Módulo `avisos_tukan`** («Avisos de Tukán»): sin precio, incluido en todos los planes (`modulos_incluidos_siempre()`), no se ofrece como módulo a la venta (`modulos_a_la_venta()`), se apaga por cuenta. No es el módulo `avisos` (Telegram a los padres).
+- Archivos: `app/tukan_avisos.php` (pieza común sin cambios), `app/avisos_tukan.php` (conexión), `app/idiomas/avisos_tukan.php` (frases en en/fr/pt/it). `tukan_avisos_iniciar()` va en `public/admin.php` antes del CSRF; `tukan_avisos_html()` en `app/layout.php`.
+- Datos: `data/avisos/` (fuera de `public/`, no va a git; `vps_1_preparar.sh` y `vps_2_codigo.sh` la crean). Conector: `data/tukan_central.env` (lo escribe `conectar_central.sh`).
+- Probar: `php -l app/tukan_avisos.php`, `php app/tukan_avisos.php probar data/tukan_central.env`, `bash pruebas/avisos_tukan/prueba_avisos.sh` (levanta un Central de prueba y Chromium; 47 pruebas).
+- **Servidor**: viene con el código; en un VPS ya instalado basta correr de nuevo `vps_2_codigo.sh` (crea `data/avisos`) y tener el conector de Central.
+- Manual: sección «Avisos de Tukán» en el capítulo 15 del manual de academias, y en los manuales de ligas y escuelas (5 idiomas); PDF regenerado.

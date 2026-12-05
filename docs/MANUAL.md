@@ -1,6 +1,6 @@
 # Manual de TuAcademia (para el cliente)
 
-**PDF:** [docs/Manual_TuAcademia.pdf](Manual_TuAcademia.pdf) (A4, 27 páginas, diseño de marca Tukán, igual que el manual de TuSpa).
+**PDF:** [docs/Manual_TuAcademia.pdf](Manual_TuAcademia.pdf) (A4, 34 páginas, diseño de marca Tukán, igual que el manual de TuSpa).
 Es para el dueño de la academia, los profesores y la secretaría. Todo lo que dice está revisado contra el programa en
 modo academia (menú, pantallas y botones reales) y las capturas son de la «Academia Demo».
 
@@ -24,7 +24,7 @@ La guía corta de 3 páginas sigue en [docs/TuAcademia_Primeros_Pasos.pdf](TuAca
 | 12 | El profesor en su celular (Mi rol de pago) | Perfil Profesor · rol de pago: módulo |
 | 13 | Reportes (indicadores, contabilidad, descargar mis datos, bitácora) | Base · Contabilidad: módulo |
 | 14 | Mi plan y los módulos | Base |
-| 15 | Ayuda y Asistente IA (la Ayuda «¿En qué le ayudamos?» para todos; informe para los padres y cobro amable) | Ayuda: base · Asistente IA: módulo extra |
+| 15 | Ayuda, Avisos de Tukán (ventana al entrar y campanita 🔔) y Asistente IA (la Ayuda «¿En qué le ayudamos?» para todos; informe para los padres y cobro amable) | Ayuda: base · Avisos de Tukán: en todos los planes · Asistente IA: módulo extra |
 | 16 | Preguntas frecuentes y contacto | — |
 
 ## Reglas que cumple

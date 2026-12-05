@@ -66,6 +66,7 @@ function cabecera_admin(string $titulo): void
   <div class="tk-usuario">
     <?= tc_enlace_volver() // (Tukán Central) «← Panel Tukán» si la sesión vino del panel central ?>
     <?= html_selector_idioma('idioma-panel') // (v28) ?>
+    <?= tukan_avisos_campanita() // (5 dic 2026) Avisos de Tukán ?>
     <?php if ($u): ?>
     <span class="tk-nombre">👤 <?= e((string)$u['nombre']) ?></span><span class="tk-rol"><?= e(es_super() ? 'Súper' : nombre_perfil(perfil_actual())) ?></span><a class="tk-salir" href="admin.php?p=salir">Salir</a>
     <?php endif; ?>
@@ -146,6 +147,7 @@ function pie_admin(): void
 <script>/* (10 nov 2026) Los formularios con confirmación, los que abren otra pestaña y los de búsqueda (GET, también las descargas) no quedan en «Procesando…» */
 document.querySelectorAll('form[onsubmit], form[target], form:not([method]), form[method="get"], form[method="GET"]').forEach(function (f) { f.setAttribute('data-sin-ocupado', ''); });</script>
 <script src="assets/tukan-ui.js?v=1"></script>
+<?= tukan_avisos_html() // (5 dic 2026) Avisos de Tukán: ventana, franja y panel de la campanita ?>
 </body>
 </html>
 <?php

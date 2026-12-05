@@ -57,6 +57,17 @@ Usuarios de prueba (clave `clave12345`): `super@prueba.com`, `escuela@prueba.com
 
 **Nunca** correr `pruebas/` en el servidor: `reiniciar.sh` borra la base (en el VPS no corre porque existe `data/.servidor`).
 
+## Avisos de Tukán
+Mensajes de Dimitry (Panel Tukán Central → Más → Avisos de Tukán) para el **administrador** de cada academia: ventana al entrar (una por día), urgentes que no se cierran
+hasta «Ya lo leí», franja de recordatorio y campanita 🔔. Pieza compartida `app/tukan_avisos.php` (copia **sin cambios** de `tukan-central/compartido`; guía
+`compartido/LEEME_AVISOS.md` de ese repo). Se conecta en `app/avisos_tukan.php` (`avisos_tukan_iniciar()`, llamada desde `public/admin.php` antes de revisar el formulario, porque
+atiende los clics `?tukan_avisos=evento`); `app/layout.php` imprime la campanita en la barra de arriba y la ventana antes de `</body>`. Cliente = id de la cuenta (liga); plan = id del plan.
+Solo ve los avisos el usuario `liga` con perfil `admin`: no el superadministrador, ni la vista previa, ni la demostración, ni otros perfiles, ni las apps de las tiendas.
+No necesita tablas ni variables nuevas: usa `TUKAN_CENTRAL_ID`, `TUKAN_CENTRAL_SECRET` y `TUKAN_CENTRAL_URL` del conector (`tc_config()`); `TUKAN_AVISOS=0` los apaga en el servidor.
+Probar en el servidor: `cd /var/www/tuacademia && set -a && . data/tukan_central.env && set +a && php app/tukan_avisos.php probar` → «AVISOS: FUNCIONAN».
+Prueba automática: `bash pruebas/avisos/prueba_avisos.sh` (trabaja en una copia temporal con su propia base y un Panel de mentira, `pruebas/avisos/panel_simulado.php`).
+Solo el panel de administración (`admin.php`) los muestra; los portales del profesor, del alumno y de la familia no. El programa no tiene el módulo «avisos» en su catálogo de módulos (se venden): los avisos son gratis para todos.
+
 ## Qué NO está en el repositorio
 `data/` (base, sesiones, fotos privadas), `public/uploads/`, `app/config.php`, la llave de firma de Android
 (`android/firma/*.keystore`), el APK y los manuales en PDF (llevaban la marca TuVocalía). Ver `.gitignore`.

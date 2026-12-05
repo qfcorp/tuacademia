@@ -725,3 +725,10 @@ enlaces para pedir demo o comprar. Lo que la academia cobra a SUS alumnos (pensi
 - Se completó app/idiomas/en.php (+1167 frases nuevas, 10280 entradas en total) a partir de un recorrido real de las pantallas con ?lang=en.
 - El selector de idioma está también en las páginas públicas (public/app.php).
 - Quedan sin traducir (≈214 textos): datos de demostración y etiquetas internas. fr/pt/it no se ampliaron en esta rama.
+
+## 5 dic 2026 — Avisos de Tukán conectados
+- Copia sin cambios de `tukan-central/compartido/tukan_avisos.php` en `app/tukan_avisos.php`. El administrador de cada academia ve la ventana del día, los urgentes y la campanita 🔔 en el panel.
+- `app/avisos_tukan.php` (`es_admin` = usuario `liga` con perfil `admin`, sin vista previa, sin demostración y sin app de tienda; `cliente` = `liga_id`; `plan` = `plan_id`; `t` = `tr()` del programa), `public/admin.php` (la llama antes de `csrf_verificar()`: los clics llevan su propia clave diaria) y `app/layout.php` (campanita y ventana).
+- No hay tablas ni variables nuevas. Sin módulo en el catálogo (gratis para todos); se apaga con `TUKAN_AVISOS=0`. Este programa no tiene CSP.
+- Pruebas: `pruebas/avisos/prueba_avisos.sh` (administrador sí; asistente, súper usuario, sin sesión y app de iPhone no; clic bueno y malo; Panel caído; apagado).
+- Falta: en el servidor, `php app/tukan_avisos.php probar` después de desplegar.

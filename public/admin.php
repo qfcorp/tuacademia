@@ -29,6 +29,7 @@ if (!in_array($p, $validas, true)) {
     $p = 'inicio';
 }
 
+avisos_tukan_iniciar(); // (5 dic 2026) Avisos de Tukán: atiende los clics ?tukan_avisos=evento (antes del CSRF: llevan su propia clave) y deja lista la configuración
 csrf_verificar();
 // (TuAcademia) las páginas de ligas no se abren (el código sigue ahí para PRODUCTO = 'ligas')
 if (PRODUCTO === 'academia' && in_array($p, paginas_solo_ligas(), true)) $p = $p === 'config' && liga_trabajo() && es_escuela(liga_trabajo()) ? 'escuela_config' : 'inicio';

@@ -82,3 +82,10 @@ Con este módulo, los recibos de las mensualidades y cobros (y, en ligas, los pa
 
 ## Superadministrador
 El superadministrador de Tukán entra por el login normal del programa (también en la app de iPhone) escribiendo su correo, su contraseña y su código de 2 pasos del Panel Tukán. La contraseña y el código se revisan en el Panel Tukán; el programa no los guarda.
+
+## Avisos de Tukán
+- Cuando Tukán tiene algo importante que contarte (una novedad, una promoción, un recordatorio o algo urgente) te aparece al entrar al panel. **Solo lo ve el administrador de la academia**; los demás perfiles (asistente, secretario, tesorero, profesor…) no ven nada.
+- **Ventana al centro**: «Entendido» la cierra y «No mostrar más» no te la vuelve a mostrar. Sale **una sola vez al día**; lo demás queda en la campanita.
+- **Urgente**: la ventana no se cierra hasta que tocas «Ya lo leí».
+- **Campanita 🔔** (arriba, junto al selector de idioma) con el número de avisos sin leer; al abrirla ves todos los avisos vigentes. Un aviso puede traer una imagen, un botón con enlace y una fecha de vencimiento.
+- No salen en la demostración ni dentro de las apps de las tiendas. No necesitas hacer nada para recibirlos ni se cobran.

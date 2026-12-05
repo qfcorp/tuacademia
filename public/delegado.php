@@ -247,7 +247,7 @@ Revísela en Inscripciones.", 'solj:' . $sol_id);
 <body class="admin" style="--acento: <?= e($liga['color']) ?>">
 <header class="barra"><div class="barra-in">
   <a class="marca" href="delegado.php">🧑‍💼 Delegado <small><?= e($u['nombre']) ?></small></a>
-  <nav class="menu" style="display:flex;flex-direction:row;width:auto;padding:0;flex-wrap:wrap"><a href="delegado.php?s=clave">👤 Mi cuenta</a><a href="admin.php?p=salir">Salir</a></nav>
+  <nav class="menu" style="display:flex;flex-direction:row;width:auto;padding:0;flex-wrap:wrap"><a href="delegado.php?s=clave">👤 Mi cuenta</a><?= html_selector_idioma('idioma-panel') ?><a href="admin.php?p=salir">Salir</a></nav>
 </div>
 <div class="subbarra"><div class="barra-in"><?= escudo($eq['escudo'], $eq['nombre'], $eq['color'], 'mini') ?> <strong><?= e($eq['nombre']) ?></strong> · <?= e($liga['nombre']) ?></div></div>
 </header>

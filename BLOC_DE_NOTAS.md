@@ -719,3 +719,14 @@ enlaces para pedir demo o comprar. Lo que la academia cobra a SUS alumnos (pensi
 - Archivos: `app/tukan_central_lectura.php` (nuevo, se carga al final de `app/tukan_central.php`), `app/tukan_central.php` (lista `TC_OPERACIONES` y 2 casos en `tc2_operacion`).
 - Pruebas: `pruebas/tukan_central/prueba_central_lectura.py` (24: mensajes, orden, fecha, acotado a su academia, 90 deudores caben en ≤ 6 mensajes, operación desconocida 403, cliente que no existe 404, firma mala 401, ninguna tabla cambia) y `prueba_central_v2.py` ajustada (21 operaciones). Corridas limpias: central v1 125/125 y 121/121 (modo ligas), v2 394/394 y 378/378 (ligas), módulos 108/108 y 79/79.
 - Manuales y presentaciones: sin cambios (son consultas internas del bot, el cliente no las ve).
+
+
+---
+
+## 4 dic 2026 — Auditoría de idiomas (v31): inglés completo en los textos de pantalla
+- Se recorrió el panel completo en inglés (súper, liga, escuela, 3 academias y portales de padres, ~700 páginas por cuenta) con `idioma_faltantes` y se tradujeron al **inglés ~1.650 textos** que faltaban (menús, ayudas, planes, módulos, preguntas frecuentes, textos de portales, fechas «sáb 5 dic» → «Sat 5 Dec», meses, etiquetas de la bitácora). Quedan en `app/idiomas/en.php` (bloque «(v31) completado»).
+- Selector 🌐 agregado a `public/vendedor.php`, `public/delegado.php` y `public/vocal.php` (en producto academia el portal del delegado/vocalía da 404 porque el módulo está apagado: el selector se probó solo por sintaxis y en la página 404 que usa el layout). Portal del vendedor probado en inglés.
+- Prueba nueva: `php pruebas/idiomas/prueba_idiomas.php` (18/18: diccionarios cargan, mismos `{n}`/`{s}`, `tr()` y `traducir_html()`, selector en los 3 portales). Se corrigió una entrada vieja de en.php con dos `{n}` de más.
+- NO se tradujeron a propósito: datos de demostración y semillas de `db.php` (cursos, tests, ejercicios, nombres de alumnos), claves técnicas, nombres propios.
+- **Pendiente**: francés, portugués e italiano siguen con los textos que ya tenían (los ~1.650 nuevos solo están en inglés); textos de PDF/correos; app Android: es un TWA y el nombre «TuAcademia» no cambia, no hay `strings.xml` con texto en español que traducir (el texto de la ficha de Google Play sigue en español, `android/tienda/ficha_google_play.md`).
+- Resultado de pruebas: prueba_academia 259/259, prueba_idiomas 18/18, recorrido en inglés sin errores PHP (el «Notice:» que marca el recorrido en `/manual/*` es la palabra inglesa «Notice:» del manual traducido, no un error).

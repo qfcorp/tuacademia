@@ -49,7 +49,7 @@ $texto_wa = '¡Hola! Te recomiendo ' . marca() . ': el sistema para manejar tu l
 <body class="admin">
 <header class="barra"><div class="barra-in">
   <a class="marca" href="vendedor.php">🤝 <?= e(marca()) ?> <small><?= e($v['nombre']) ?></small></a>
-  <nav class="menu" style="display:flex;flex-direction:row;width:auto;padding:0;flex-wrap:wrap"><a href="vendedor.php">Mis ventas</a><a href="admin.php?p=salir">Salir</a></nav>
+  <nav class="menu" style="display:flex;flex-direction:row;width:auto;padding:0;flex-wrap:wrap"><a href="vendedor.php">Mis ventas</a><?= html_selector_idioma('idioma-panel') ?><a href="admin.php?p=salir">Salir</a></nav>
 </div></header>
 <main class="contenedor">
 <?php foreach (tomar_flash() as [$tipo, $msg]): ?><div class="aviso aviso-<?= e($tipo) ?>"><?= e($msg) ?></div><?php endforeach; ?>

@@ -350,6 +350,7 @@ foreach ([$jl, $jv] as $lista) {
 </head>
 <body class="vocal-body" style="--acento: <?= e($liga['color']) ?>">
 <main class="contenedor">
+  <div style="text-align:right"><?= html_selector_idioma('idioma-panel') ?></div>
   <div class="marcador-grande">
     <div class="nom"><?= escudo($p['local_escudo'], $p['local_nombre'], $p['local_color']) ?><br><?= e($p['local_nombre']) ?></div>
     <div class="goles"><?= (int)$p['goles_local'] ?> - <?= (int)$p['goles_visitante'] ?></div>

@@ -19,6 +19,7 @@ $destino = $u ? ['super' => 'admin.php', 'liga' => 'admin.php', 'arbitro' => 'ar
 </head>
 <body class="vocal-body">
 <main class="contenedor" style="padding-top:24px">
+  <div style="text-align:right"><?= html_selector_idioma() // (5 dic 2026) selector de idioma también en el inicio de la app ?></div>
   <div style="text-align:center;color:#fff">
     <img src="assets/icono-192.png" alt="" style="width:84px;height:84px;border-radius:20px">
     <h1 style="margin:.6rem 0 0"><?= e(marca()) ?></h1>

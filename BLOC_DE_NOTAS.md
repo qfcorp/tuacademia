@@ -719,3 +719,9 @@ enlaces para pedir demo o comprar. Lo que la academia cobra a SUS alumnos (pensi
 - Archivos: `app/tukan_central_lectura.php` (nuevo, se carga al final de `app/tukan_central.php`), `app/tukan_central.php` (lista `TC_OPERACIONES` y 2 casos en `tc2_operacion`).
 - Pruebas: `pruebas/tukan_central/prueba_central_lectura.py` (24: mensajes, orden, fecha, acotado a su academia, 90 deudores caben en ≤ 6 mensajes, operación desconocida 403, cliente que no existe 404, firma mala 401, ninguna tabla cambia) y `prueba_central_v2.py` ajustada (21 operaciones). Corridas limpias: central v1 125/125 y 121/121 (modo ligas), v2 394/394 y 378/378 (ligas), módulos 108/108 y 79/79.
 - Manuales y presentaciones: sin cambios (son consultas internas del bot, el cliente no las ve).
+
+## Idiomas (rama idiomas-ingles)
+- Se usa el sistema propio de idiomas de TuAcademia (app/idiomas/xx.php); no se agregó otro.
+- Se completó app/idiomas/en.php (+1167 frases nuevas, 10280 entradas en total) a partir de un recorrido real de las pantallas con ?lang=en.
+- El selector de idioma está también en las páginas públicas (public/app.php).
+- Quedan sin traducir (≈214 textos): datos de demostración y etiquetas internas. fr/pt/it no se ampliaron en esta rama.

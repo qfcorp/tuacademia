@@ -61,7 +61,7 @@ function nombre_perfil(string $p): string
 function area_pagina(string $p): string
 {
     return [
-        'inicio' => '*', 'seguridad' => '*', 'clave' => '*', 'salir' => '*', 'login' => '*',
+        'inicio' => '*', 'seguridad' => '*', 'clave' => '*', 'eliminar_cuenta' => '*', 'salir' => '*', 'login' => '*',
         'ayuda' => '*', 'ayuda_faq' => 'super', 'asistente' => '*', // (21 oct 2026) cada función del asistente revisa su área
         'equipos' => 'equipos', 'equipo' => 'equipos', 'jugador' => 'equipos', 'carnets' => 'equipos', 'importar' => 'equipos',
         'inscripciones' => 'inscripciones',

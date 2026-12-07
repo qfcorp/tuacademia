@@ -21,6 +21,7 @@ encendido. Todo lo de ligas y campeonatos sigue en el código, apagado.
 | Todo lo nuevo de academias | `app/academia.php` (+ `app/admin/mensajes.php`, `recitales.php`, `particulares.php`, `public/payphone.php`) |
 | Migración de la base | `app/db.php` → `esquema_v34()` (user_version 34) |
 | Módulos por academia (Anexo B: encender, apagar, precios, Mi plan, pedidos) | `app/modulos_catalogo.php` (igual en TuVocalía). Ver BLOC_DE_NOTAS §14 |
+| Eliminar mi cuenta (Apple 5.1.1(v); web e iPhone; papelera 30 días si es el último admin; el revisor es simulado) | `app/admin/eliminar_cuenta.php` (`admin.php?p=eliminar_cuenta`), `app/idiomas/eliminar_cuenta.php`; portal de padres en `public/familia.php` |
 | Sin prueba gratis: todo se pide demo | `index.php?v=solicitar` (el registro abierto ya no existe) |
 | (28 oct 2026) Solo dos planes: Básico $20 (la base + 3 módulos que elige el cliente, $5 cada uno más) y Completo $45 (todo, con el Asistente IA). Se ponen una sola vez (ajuste `planes_20_45`) y se cambian en Ventas → Planes | `planes_20_45()`, `modulos_cliente()` y `precio_extras_plan()` en `app/modulos_catalogo.php`; columnas `planes.modulos_elegir` y `precio_modulo_extra`. Ver BLOC_DE_NOTAS §17 |
 | (10 nov 2026) Precios nuevos: Básico $12,99 ($64,95 / $129,90) y Completo $25 ($125 / $250), más IVA. Una sola vez (ajuste `planes_1299_25`), solo si seguían en $20 / $45. Se apagan Liga Grande, Escuela Básico y Escuela Completo, y el Panel ya no recibe planes apagados sin clientes | `planes_1299_25()` en `app/modulos_catalogo.php`; `tc2_planes()` en `app/tukan_central.php` |
@@ -47,6 +48,7 @@ python3 pruebas/v38/navegador38.py               # Chromium real con la Digital 
 bash pruebas/v38/reiniciar.sh && python3 pruebas/tukan_central/prueba_central.py      # conector del Panel Tukán Central v1 (125/125; en modo ligas 121/121)
 bash pruebas/v38/reiniciar.sh && python3 pruebas/tukan_central/prueba_central_v2.py   # conector v2 con el anexo A (343/343; en modo ligas 338/338)
 bash pruebas/v38/reiniciar.sh && python3 pruebas/app_iphone/prueba_app_iphone.py    # app de iPhone (TukanIOS): sin precios ni pagos del software, también el súper (113/113)
+bash pruebas/v38/reiniciar.sh && python3 pruebas/app_iphone/prueba_eliminar_cuenta.py  # (7 dic 2026) Eliminar mi cuenta en web e iPhone: usuario normal, último admin → papelera, revisor simulado, super bloqueado, padres (62/62)
 bash pruebas/v38/reiniciar.sh && python3 pruebas/app_iphone/prueba_ios_estricta.py  # (29 nov 2026) app de iPhone: TODAS las pantallas sin plan, demo, periodo de prueba ni precios (15/15)
 bash pruebas/v38/reiniciar.sh && python3 pruebas/ia/prueba_ia.py                     # Ayuda, Asistente IA, ia_uso/ia_tope y correo de la demo (servidores de mentira de ../tukan-central/tests)
 ```

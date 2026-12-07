@@ -25,7 +25,8 @@ $validas = ['login', 'salir', 'inicio', 'ligas', 'usuarios', 'clave', 'config', 
     'google_play', // (v38)
     'mensajes', 'recitales', 'particulares', // (TuAcademia)
     'ayuda', 'ayuda_faq', 'asistente', 'tufactura', // (9 nov 2026) Factura electrónica con TuFactura · (21 oct 2026) Ayuda con preguntas frecuentes y módulo «Asistente IA»
-    'avisos_padres']; // (TuAcademia, 14-oct) avisos por Telegram a los padres
+    'avisos_padres', // (TuAcademia, 14-oct) avisos por Telegram a los padres
+    'eliminar_cuenta']; // (7 dic 2026) Apple 5.1.1(v): eliminar la propia cuenta desde la app
 if (!in_array($p, $validas, true)) {
     $p = 'inicio';
 }
@@ -76,12 +77,12 @@ if (get('combo') !== '' && $u['rol'] === 'liga') {
 }
 // (v10) Liga de demostración: se puede mirar todo, pero no se guarda nada
 // (v15) Si se permite guardar en la demo (se borra cada madrugada), solo se bloquea la cuenta y los usuarios
-if (es_post() && !es_super() && $p !== 'ayuda' && es_usuario_demo($u) && (!demo_guardar() || in_array($p, ['seguridad', 'clave', 'usuarios', 'mi_plan', 'pasarela', 'pagos_linea', 'soporte', 'cargas', 'mis_datos'], true))) {
+if (es_post() && !es_super() && $p !== 'ayuda' && es_usuario_demo($u) && (!demo_guardar() || in_array($p, ['seguridad', 'clave', 'eliminar_cuenta', 'usuarios', 'mi_plan', 'pasarela', 'pagos_linea', 'soporte', 'cargas', 'mis_datos'], true))) {
     flash('Esta es la demostración: puede mirar todo, pero los cambios no se guardan.' . texto_app_ios(' Solicite su demo para probarlo con sus datos.', ''), 'error'); // (25 nov 2026) iPhone: sin «Solicite su demo»
     ir($_SERVER['HTTP_REFERER'] ?? 'admin.php');
 }
 // Doble verificación obligatoria para administradores (si el superadministrador la exige)
-if (empty($u['vista_super']) && empty($_SESSION['tukan_central']) && doble_verificacion_obligatoria($u) && (int)$u['totp_activo'] !== 1 && $p !== 'seguridad') {
+if (empty($u['vista_super']) && empty($_SESSION['tukan_central']) && doble_verificacion_obligatoria($u) && (int)$u['totp_activo'] !== 1 && !in_array($p, ['seguridad', 'eliminar_cuenta'], true)) {
     flash('Por seguridad, antes de continuar active la doble verificación (código en su celular).', 'error');
     ir('admin.php?p=seguridad');
 }
@@ -102,12 +103,12 @@ if (!es_super() && ($mod_p = modulo_de_pagina($p)) !== '' && liga_trabajo() && !
     flash(texto_app_ios('Su plan no incluye «' . nombre_modulo($mod_p) . '». Puede cambiar de plan aquí.', '«' . nombre_modulo($mod_p) . '» no está activo en esta cuenta.'), 'error'); // (13 nov / 29 nov 2026) iPhone: sin «plan» ni «cambie de plan»
     ir('admin.php?p=mi_plan');
 }
-if (es_post() && !in_array($p, ['seguridad', 'clave'], true) && !puede_pagina($p, true, post('accion'))) {
+if (es_post() && !in_array($p, ['seguridad', 'clave', 'eliminar_cuenta'], true) && !puede_pagina($p, true, post('accion'))) {
     flash('Su perfil (' . nombre_perfil(perfil_actual()) . ') puede ver esta sección, pero no hacer cambios aquí.', 'error');
     ir($_SERVER['HTTP_REFERER'] ?? 'admin.php');
 }
 // Suscripción vencida: el panel de la liga queda en solo lectura
-if (es_post() && !in_array($p, ['seguridad', 'mi_plan', 'soporte', 'novedades', 'ayuda'], true) && !liga_puede_editar(liga_trabajo())) { // (v12) con la suscripción vencida igual puede pagar en Mi plan
+if (es_post() && !in_array($p, ['seguridad', 'eliminar_cuenta', 'mi_plan', 'soporte', 'novedades', 'ayuda'], true) && !liga_puede_editar(liga_trabajo())) { // (v12) con la suscripción vencida igual puede pagar en Mi plan
     flash(liga_suspendida(liga_trabajo()) ? texto_suspension(liga_trabajo()) : estado_suscripcion(liga_trabajo())['texto'] . texto_app_ios(' Comuníquese con ' . ajuste('empresa') . ' para renovar.', ''), 'error'); // (Tukán Central v2) suspendida; (25 nov 2026) iPhone: sin «para renovar»
     ir($_SERVER['HTTP_REFERER'] ?? 'admin.php');
 }

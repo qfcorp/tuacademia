@@ -108,7 +108,7 @@ function olimp_evento_de_torneo(int $tid): ?array
  */
 function olimp_puede_pagina_evento(string $p, bool $editar): bool
 {
-    if (in_array($p, ['inicio', 'seguridad', 'clave', 'salir', 'login', 'soporte', 'novedades', 'requisito_doc', 'mi_rol'], true)) return !$editar || in_array($p, ['seguridad', 'clave', 'soporte'], true) || $p === 'requisito_doc';
+    if (in_array($p, ['inicio', 'seguridad', 'clave', 'eliminar_cuenta', 'salir', 'login', 'soporte', 'novedades', 'requisito_doc', 'mi_rol'], true)) return !$editar || in_array($p, ['seguridad', 'clave', 'eliminar_cuenta', 'soporte'], true) || $p === 'requisito_doc';
     $ids = olimp_ids_eventos_usuario();
     if (!$ids) return $p === 'olimpiadas' && !$editar;
     $in = implode(',', $ids);

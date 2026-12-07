@@ -49,6 +49,19 @@ if (es_post()) {
             flash('Listo: ya no recibirá avisos por Telegram. Puede volver a conectarlo cuando quiera.');
             ir('familia.php#telegram');
         }
+        // (7 dic 2026) Apple 5.1.1(v): la familia puede eliminar su cuenta del portal (su clave y sus avisos de Telegram). Los datos de los hijos son de la
+        // academia: para borrarlos se usa «Mis datos» (index.php?v=derechos).
+        if ($accion === 'eliminar_cuenta' && $fam) {
+            if (demasiados_intentos('familia', 10, '-15 minutes')) throw new RuntimeException('Demasiados intentos. Espere 15 minutos.');
+            if (!password_verify(post('pin'), (string)$fam['pin'])) { anotar_intento('familia'); throw new RuntimeException('Su clave actual no es correcta.'); }
+            if (trim(post('confirmar')) !== 'ELIMINAR') throw new RuntimeException('Para continuar escriba ELIMINAR en el recuadro.');
+            q('DELETE FROM acad_tg_chats WHERE familia_id = ?', [$fam['id']]);
+            q("UPDATE esc_familias SET pin = '', codigo = '', tg_codigo = '' WHERE id = ?", [$fam['id']]);
+            bitacora_evento('seguridad', 'La familia (C.I. ' . $fam['cedula'] . ') eliminó su cuenta del portal de padres', (int)$liga['id'], (int)$fam['id']);
+            unset($_SESSION['familia']);
+            flash('Su cuenta de padres fue eliminada. Ya no puede entrar al portal con esa clave.');
+            ir('familia.php');
+        }
         if ($accion === 'pagar_tarjeta' && $fam) {
             // (v12) La familia paga con tarjeta las mensualidades marcadas (TuAcademia cobra y transfiere a la escuela)
             if (!org_cobra_con_tarjeta($liga)) throw new RuntimeException((es_academia() ? 'La academia' : 'La escuela') . ' no recibe pagos con tarjeta por ahora.');
@@ -146,6 +159,15 @@ $pend_todos = org_cobra_con_tarjeta($liga) ? filas("SELECT c.*, a.nombres FROM e
 <?php if (!$hijos): ?><div class="tarjeta">No encontramos alumnos a su nombre. Comuníquese con la <?= es_academia() ? 'academia' : 'escuela' ?>.</div><?php endif; ?>
 <?= html_pagar_familia($liga, $fam) // (TuAcademia) pagar por DeUna, transferencia o tarjeta (Payphone) ?>
 <?= get('h') === '' ? acad_tg_tarjeta_familia($liga, $fam) : '' // (TuAcademia, 14-oct) conectar el Telegram de la familia ?>
+<?php if (get('h') === ''): // (7 dic 2026) Apple 5.1.1(v): eliminar la cuenta del portal ?>
+<details class="tarjeta" id="eliminar-cuenta"><summary>Eliminar mi cuenta de padres</summary>
+  <p class="suave">Borra su clave y desconecta sus avisos de Telegram. Los datos de sus hijos los conserva la academia; para pedir su borrado use <a href="index.php?v=derechos">Mis datos</a>.</p>
+  <form method="post" onsubmit="return confirm('¿Eliminar su cuenta ahora?')"><?= csrf_campo() ?><input type="hidden" name="accion" value="eliminar_cuenta">
+    <p><label>Clave actual</label><input type="password" name="pin" required inputmode="numeric" maxlength="6" autocomplete="current-password"></p>
+    <p><label>Escriba ELIMINAR para confirmar</label><input type="text" name="confirmar" required autocomplete="off" autocapitalize="characters" placeholder="ELIMINAR"></p>
+    <button class="btn btn-peligro btn-chico">Eliminar mi cuenta</button></form>
+</details>
+<?php endif; ?>
 <?php
 // (v17) Vista de un hijo: diario de entrenamientos, desarrollo con gráficos o partidos
 $hv = (int)get('h');

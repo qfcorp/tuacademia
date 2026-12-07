@@ -1,6 +1,6 @@
 # Bloc de notas — TuAcademia (nombre provisional)
 
-Para Dimitry. Escrito en español sencillo. Última actualización: 29 de noviembre de 2026 (ver **Conector con el Panel Tukán Central: dos consultas de solo lectura para el bot de soporte**, al final; antes: **App de iPhone, tercera parte: sin plan, demo ni periodo de prueba**, al final; antes: **App de iPhone, segunda parte** y **Súper usuario por el login normal**).
+Para Dimitry. Escrito en español sencillo. Última actualización: 7 de diciembre de 2026 (ver **«Eliminar mi cuenta»**, al final) (ver **Conector con el Panel Tukán Central: dos consultas de solo lectura para el bot de soporte**, al final; antes: **App de iPhone, tercera parte: sin plan, demo ni periodo de prueba**, al final; antes: **App de iPhone, segunda parte** y **Súper usuario por el login normal**).
 
 ---
 
@@ -744,3 +744,14 @@ enlaces para pedir demo o comprar. Lo que la academia cobra a SUS alumnos (pensi
 - Manuales: sección en el manual de academias (cap. 15, PDF de 34 páginas regenerado con `pdf.py`, sin recapturar) y en los manuales de ligas y escuelas (5 idiomas). La presentación no cambia (no es un módulo que se venda).
 - Se sincronizó `docs/manual/manual.html` con `app/manuales/academia.html` (le faltaba la línea de clientes del exterior sin IVA).
 - **No probado**: modo `producto=ligas` de TuAcademia con avisos (solo modo academia); en el servidor real no se probó (no se despliega); los manuales de ligas/escuelas en PDF no se regeneran aquí (no hay generador en este repo).
+
+## 7 dic 2026 — «Eliminar mi cuenta» (regla 5.1.1(v) de Apple), en la web y en la app de iPhone
+
+- **Qué es:** `admin.php?p=eliminar_cuenta` (`app/admin/eliminar_cuenta.php`). Enlace «Eliminar mi cuenta» en **Mi cuenta y seguridad** y en el menú de **Mi cuenta**. Explica qué pasa, pide la contraseña actual y escribir **ELIMINAR**. No tiene precios ni planes, así que se ve igual en el iPhone (no está en `PAGINAS_NEGOCIO_IOS`).
+- **Usuario normal** (profesor, secretaría… o un administrador cuando hay otro administrador activo): se desactiva y se anonimiza su fila de `usuarios` (activo = 0, correo `eliminado-<id>-<hora>@borrado.invalid`, nombre «Usuario eliminado», clave al azar, sin doble verificación ni Telegram), se anota en la bitácora, se cierra la sesión y sale la confirmación. La academia y los alumnos no se tocan.
+- **Dueño / último administrador activo:** es cerrar la academia. Se usa `borrar_cuenta()` (papelera: copia en `data/borrados/`, recuperable 30 días y luego se borra de verdad) y después se anonimiza el usuario. La confirmación dice que los datos se borran a los 30 días y que escriba a info@tukansoftware.com para deshacerlo. Para recuperarla hay que restaurar la cuenta desde la papelera (Panel Tukán / `restaurar_cuenta()`) y devolverle el usuario desde la copia, porque el usuario ya quedó anonimizado.
+- **Superadministrador:** no puede (mensaje). **Revisor** (`revisor.google@tukanec.com`, también el de Apple): eliminación SIMULADA: mismo flujo y misma confirmación, cierra la sesión pero no borra nada (queda «SIMULADA» en la bitácora).
+- **Portal de padres** (`public/familia.php`): tienen cuenta propia (cédula + clave de 4 a 6 números), así que hay «Eliminar mi cuenta de padres» (borra la clave y desconecta Telegram; los datos de los hijos los conserva la academia y se piden con `index.php?v=derechos`).
+- Inglés en `app/idiomas/eliminar_cuenta.php` (se carga como el de avisos de Tukán). También se agregó la ruta a `area_pagina`, `paginas_base`, el perfil «evento», la ayuda contextual y las excepciones de `public/admin.php` (2 pasos obligatorios, cuenta vencida y perfil «Solo consulta» no la bloquean; la demo del sistema no puede eliminarse).
+- **Pruebas:** `pruebas/app_iphone/prueba_eliminar_cuenta.py` (62/62). Deja cuentas creadas: córrala después de las otras o reinicie antes (`prueba_ios_estricta.py` y `prueba_app_iphone.py` ya dependían de partir de una base limpia).
+- **No cubierto:** los portales de árbitro, delegado y vendedor (`arbitro.php`, `delegado.php`, `vendedor.php`) no tienen este botón (no se usan en TuAcademia); el registro del profesor en `profesores` conserva sus datos de la academia; la bitácora no se borra (es de auditoría).

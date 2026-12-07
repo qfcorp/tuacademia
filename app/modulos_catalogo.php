@@ -738,7 +738,7 @@ function paginas_base(): array
 {
     return [
         // entrar y cuenta
-        'login', 'salir', 'inicio', 'clave', 'seguridad', 'mis_datos', 'usuarios', 'bitacora', 'config', 'mi_plan', 'soporte', 'novedades', 'datos', 'referidos', 'indicadores',
+        'login', 'salir', 'inicio', 'clave', 'seguridad', 'eliminar_cuenta', 'mis_datos', 'usuarios', 'bitacora', 'config', 'mi_plan', 'soporte', 'novedades', 'datos', 'referidos', 'indicadores',
         'tufactura', // (9 nov 2026) Factura electrónica: apagada muestra qué es TuFactura y cómo pedirla
         'ayuda', // (21 oct 2026) Ayuda con preguntas frecuentes: para todos los planes
         // liga: equipos, jugadores, campeonatos (base)

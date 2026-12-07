@@ -110,5 +110,13 @@ cabecera_admin('Mi cuenta');
     <button class="btn btn-sec" type="submit">Cambiar contraseña</button>
   </form>
 </div>
+
+<?php if (!es_super()): // (7 dic 2026) Apple 5.1.1(v): se puede iniciar la eliminación de la propia cuenta dentro de la app ?>
+<div class="tarjeta">
+  <h2 style="margin-top:0">🗑 Eliminar mi cuenta</h2>
+  <p>Si ya no quiere usar su cuenta, puede eliminarla desde aquí. Antes le explicamos qué pasa con sus datos.</p>
+  <a class="btn btn-peligro btn-chico" href="admin.php?p=eliminar_cuenta">Eliminar mi cuenta</a>
+</div>
+<?php endif; ?>
 <?php
 pie_admin();

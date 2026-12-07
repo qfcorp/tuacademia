@@ -25,6 +25,7 @@ function menu_panel(): array
         $g['olimpiadas'] = ['titulo' => 'Olimpiadas', 'ico' => '🏅', 'items' => [$it('admin.php?p=olimpiadas', 'Olimpiadas', '🏅', ['olimpiadas', 'inicio', 'torneo', 'carrera', 'duelo', 'bolos', 'pruebas', 'partido', 'equipo', 'jugador', 'programar'], 'Mis eventos', 0, true)]];
         $g['cuenta'] = ['titulo' => 'Mi cuenta', 'ico' => '👤', 'items' => [
             $it('admin.php?p=seguridad', 'Mi cuenta', '👤', ['seguridad', 'clave'], 'Contraseña y doble verificación'),
+            $it('admin.php?p=eliminar_cuenta', 'Eliminar mi cuenta', '🗑', ['eliminar_cuenta'], 'Borrar mi usuario'),
             $it('admin.php?p=soporte', 'Ayuda y soporte', '🎫', ['soporte'], 'Tickets y pedidos de funcionalidad'),
             $it('admin.php?p=salir', 'Salir', '🚪', ['salir'])]];
         return $cache = $g;
@@ -143,6 +144,7 @@ function menu_panel(): array
     $cu = [];
     if ($liga && !es_super() && profesor_del_usuario($u)) $cu[] = $it('admin.php?p=mi_rol', 'Mi rol de pago', '💰', ['mi_rol'], 'Mis clases y mis pagos', 0, true);
     $cu[] = $it('admin.php?p=seguridad', 'Mi cuenta', '👤', ['seguridad', 'clave'], 'Contraseña y doble verificación');
+    if (!es_super()) $cu[] = $it('admin.php?p=eliminar_cuenta', 'Eliminar mi cuenta', '🗑', ['eliminar_cuenta'], 'Borrar mi usuario'); // (7 dic 2026) Apple 5.1.1(v)
     // (21 oct 2026) Ayuda con preguntas frecuentes (todos) y el módulo extra «Asistente IA»
     if ($liga && modulo_menu($liga, 'asistente_ia')) $cu[] = $it('admin.php?p=asistente', 'Asistente IA', '✨', ['asistente'], ia_modo($liga) === 'escuelas' || ia_modo($liga) === 'academia' ? 'Informe para los padres y cobro amable' : 'Crónica del partido y hoja de vocalía');
     $cu[] = $it('admin.php?p=ayuda', 'Ayuda', '❓', ['ayuda', 'ayuda_faq'], 'Pregunte cómo se hace algo');

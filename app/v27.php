@@ -222,7 +222,7 @@ function ayuda_de_pagina(string $p, ?array $liga): array
 {
     if ($liga && es_escuela($liga)) {
         $s = [
-            'inicio' => 4, 'escuela_inicio' => 4, 'seguridad' => 3, 'clave' => 3, 'escuela_config' => 5, 'grupos' => 6, 'alumnos' => 7, 'alumno' => 7,
+            'inicio' => 4, 'escuela_inicio' => 4, 'seguridad' => 3, 'clave' => 3, 'eliminar_cuenta' => 3, 'escuela_config' => 5, 'grupos' => 6, 'alumnos' => 7, 'alumno' => 7,
             'asistencia' => 8, 'planificacion' => 9, 'cobros' => 10, 'esc_recibo' => 10, 'pagos_linea' => 10, 'profesores' => 11, 'evaluaciones' => 12,
             'formativas' => 13, 'tienda' => 14, 'esc_carnets' => 15, 'usuarios' => 16, 'bitacora' => 16, 'mi_plan' => 17, 'competencias' => 21, 'examenes' => 27, 'datos' => 22,
             'soporte' => 23, 'novedades' => 23, 'cargas' => 24, 'mis_datos' => 24, 'videos' => 25, 'indicadores' => 26, 'referidos' => 26, 'federacion' => 26, 'requisitos' => 29,
@@ -231,7 +231,7 @@ function ayuda_de_pagina(string $p, ?array $liga): array
         return ['escuelas', 's' . $s];
     }
     $s = [
-        'inicio' => 4, 'seguridad' => 3, 'clave' => 3, 'config' => 5, 'equipos' => 6, 'equipo' => 6, 'jugador' => 6, 'importar' => 6,
+        'inicio' => 4, 'seguridad' => 3, 'clave' => 3, 'eliminar_cuenta' => 3, 'config' => 5, 'equipos' => 6, 'equipo' => 6, 'jugador' => 6, 'importar' => 6,
         'torneos' => 7, 'torneo' => 7, 'programar' => 9, 'partido' => 10, 'planilla' => 10, 'imprimir' => 10, 'acumuladas' => 12,
         'arbitros' => 13, 'liquidacion' => 13, 'finanzas' => 14, 'recibo' => 14, 'pagos_linea' => 14, 'contabilidad' => 14, 'carnets' => 15,
         'redes' => 16, 'patrocinadores' => 16, 'votaciones' => 16, 'polla' => 16, 'widgets' => 16, 'inscripciones' => 17,

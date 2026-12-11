@@ -86,3 +86,11 @@ Tukán Software manda avisos (novedad, promoción, recordatorio, urgente) desde 
 - Probar: `php -l app/tukan_avisos.php`, `php app/tukan_avisos.php probar data/tukan_central.env`, `bash pruebas/avisos_tukan/prueba_avisos.sh` (levanta un Central de prueba y Chromium; 47 pruebas).
 - **Servidor**: viene con el código; en un VPS ya instalado basta correr de nuevo `vps_2_codigo.sh` (crea `data/avisos`) y tener el conector de Central.
 - Manual: sección «Avisos de Tukán» en el capítulo 15 del manual de academias, y en los manuales de ligas y escuelas (5 idiomas); PDF regenerado.
+
+## Bienvenida de Tukán (11 dic 2026)
+Cuando alguien crea una cuenta nueva (academia, escuela o liga, demo o prueba), el **administrador** ve una ventana «¡Bienvenido a TuAcademia! Estamos para ayudarte en tus primeros pasos» con un botón verde al WhatsApp de soporte de Tukán (098 366 2181, `wa.me/593983662181`) y el mensaje ya escrito. Sale sola una vez (se recuerda en el navegador) y después queda un botoncito «💬 ¿Ayuda?» abajo a la izquierda mientras la cuenta tenga **30 días o menos**.
+- **Fecha de creación**: `ligas.creado` (no hizo falta migración).
+- **Quién la ve**: solo el administrador (rol «liga», perfil administrador). No: otros perfiles, el superadministrador (ni mirando una cuenta), las demos del sistema ni la cuenta de ejemplo del revisor de Google. En la app de iPhone **sí** se muestra (es un contacto de soporte, no una compra).
+- **Módulo `bienvenida_tukan`** («👋 Bienvenida de Tukán»): sin precio, en todos los planes (`modulos_incluidos_siempre()`, también en el Básico con lista «-»), no se ofrece a la venta, se apaga por cuenta como `avisos_tukan`. Las cuentas existentes lo tienen encendido solas (lo trae todo plan; sin migración).
+- Archivos: `app/tukan_bienvenida.php` (pieza común sin cambios), `app/bienvenida_tukan.php` (conexión; idioma con `idioma_actual()`), `app/idiomas/bienvenida_tukan.php` (nombre y descripción del módulo). Se dibuja en `pie_admin()` (`app/layout.php`).
+- Probar: `php -l app/tukan_bienvenida.php`, `php app/tukan_bienvenida.php probar` y `bash pruebas/v38/reiniciar.sh && TZ=America/Guayaquil php pruebas/bienvenida_tukan/prueba_bienvenida.php`.

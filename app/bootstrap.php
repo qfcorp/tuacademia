@@ -120,7 +120,9 @@ require APP_DIR . '/cuentas_super.php'; // (Tukán Central v2) funciones de las 
 require APP_DIR . '/papelera.php'; // (Tukán Central v2, Anexo A) pausar y borrar cuentas (papelera de 30 días)
 require APP_DIR . '/tukan_central.php'; // (Tukán Central) conector con el Panel Tukán Central
 require APP_DIR . '/avisos_tukan.php'; // (4 dic 2026) Avisos de Tukán (ventana al entrar y campanita para los administradores; módulo «avisos_tukan»)
+require APP_DIR . '/bienvenida_tukan.php'; // (11 dic 2026) Bienvenida de Tukán (saludo con WhatsApp a quien crea una cuenta nueva; módulo «bienvenida_tukan»)
 require APP_DIR . '/pagos_central.php'; // (5 nov 2026) «Mi plan» con tarjeta por el Panel (Tukán Pagos + Plux)
+bienvenida_tukan_configurar(); // (11 dic 2026) conecta la Bienvenida de Tukán (la dibuja pie_admin() en app/layout.php)
 avisos_tukan_configurar(); // (4 dic 2026) conecta la pieza compartida; la consulta de la campanita la atiende public/admin.php con tukan_avisos_iniciar()
 cabeceras_seguridad(); // (v33)
 acad_cortar_portales_liga(); // (TuAcademia) vocal, árbitro, delegado, jugador y entradas: solo en el producto de ligas

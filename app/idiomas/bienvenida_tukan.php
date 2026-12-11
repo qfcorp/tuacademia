@@ -1,0 +1,9 @@
+<?php
+// (11 dic 2026) Traducciones del módulo «Bienvenida de Tukán» (nombre y descripción en el catálogo de módulos). Los textos de la ventana ya vienen traducidos
+// dentro de app/tukan_bienvenida.php: no van aquí. Las carga diccionario() de app/idioma.php además de en.php, fr.php, pt.php e it.php.
+return [
+    'en' => ['Bienvenida de Tukán' => 'Tukán welcome', 'Al crear la cuenta, saluda al dueño y le ofrece ayuda de Tukán Software por WhatsApp en sus primeros pasos. Va en todos los planes; se puede apagar.' => 'When the account is created, it greets the owner and offers help from Tukán Software on WhatsApp for the first steps. Included in every plan; it can be turned off.'],
+    'fr' => ['Bienvenida de Tukán' => 'Bienvenue de Tukán', 'Al crear la cuenta, saluda al dueño y le ofrece ayuda de Tukán Software por WhatsApp en sus primeros pasos. Va en todos los planes; se puede apagar.' => 'À la création du compte, il salue le propriétaire et lui propose l\'aide de Tukán Software par WhatsApp pour ses premiers pas. Inclus dans tous les forfaits ; il peut être désactivé.'],
+    'pt' => ['Bienvenida de Tukán' => 'Boas-vindas da Tukán', 'Al crear la cuenta, saluda al dueño y le ofrece ayuda de Tukán Software por WhatsApp en sus primeros pasos. Va en todos los planes; se puede apagar.' => 'Ao criar a conta, cumprimenta o dono e oferece a ajuda da Tukán Software por WhatsApp nos primeiros passos. Vai em todos os planos; pode ser desligado.'],
+    'it' => ['Bienvenida de Tukán' => 'Benvenuto di Tukán', 'Al crear la cuenta, saluda al dueño y le ofrece ayuda de Tukán Software por WhatsApp en sus primeros pasos. Va en todos los planes; se puede apagar.' => 'Alla creazione dell\'account, saluta il titolare e offre l\'aiuto di Tukán Software su WhatsApp per i primi passi. Incluso in tutti i piani; si può disattivare.'],
+];

@@ -1177,7 +1177,7 @@ pls = {p_['codigo']: p_ for p_ in pedir('planes').get('planes', [])}
 chk(all(isinstance(p_.get('modulos_elegir'), int) and 'precio_modulo_extra' in p_ for p_ in pls.values()), 'planes: cada plan dice modulos_elegir y precio_modulo_extra')
 if ACADEMIA:
     mp_ = {p_['codigo']: p_ for p_ in m.get('planes', [])}
-    chk(mp_[PB]['modulos'] == ['avisos_tukan'] and mp_[PB]['modulos_elegir'] == 3 and mp_[PB]['precio_modulo_extra'] == 5 and mp_[PB]['precio_mensual'] == 20 and mp_[PB]['todos'] is False,
+    chk(mp_[PB]['modulos'] == ['avisos_tukan', 'bienvenida_tukan'] and mp_[PB]['modulos_elegir'] == 3 and mp_[PB]['precio_modulo_extra'] == 5 and mp_[PB]['precio_mensual'] == 20 and mp_[PB]['todos'] is False,
         'modulos: Básico $20 = la base + 3 a elegir (y Avisos de Tukán, que va en todos los planes), $5 cada uno más ' + str(mp_.get(PB)))
     chk(mp_[PC]['todos'] is True and 'asistente_ia' in mp_[PC]['modulos'] and mp_[PC]['modulos_elegir'] == 0 and mp_[PC]['precio_modulo_extra'] is None and mp_[PC]['precio_mensual'] == 45,
         'modulos: Completo $45 con todo y el Asistente IA')

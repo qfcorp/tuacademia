@@ -52,6 +52,8 @@ function modulos_sistema_base(): array
         // (4 dic 2026) Avisos de Tukán: lo que Dimitry escribe en el Panel Tukán Central llega a los administradores (ventana al entrar + campanita 🔔). Sin precio, en todos los planes
         // (modulos_incluidos_siempre() de app/avisos_tukan.php); se apaga por cuenta. No es el módulo «avisos» (Telegram).
         'avisos_tukan' => ['🔔', 'Avisos de Tukán', 'ambos', 'Las novedades, promociones y recordatorios de Tukán Software llegan a los administradores en una ventana al entrar (una por día) y en la campanita. Va en todos los planes y no cuesta; se puede apagar.'],
+        // (11 dic 2026) Bienvenida de Tukán: saludo con WhatsApp de soporte a quien crea una cuenta nueva (app/bienvenida_tukan.php). Sin precio, en todos los planes; se apaga por cuenta.
+        'bienvenida_tukan' => ['👋', 'Bienvenida de Tukán', 'ambos', 'Al crear la cuenta, saluda al dueño y le ofrece ayuda de Tukán Software por WhatsApp en sus primeros pasos. Va en todos los planes; se puede apagar.'],
         'avisos' => ['📲', 'Avisos por Telegram', 'ambos', 'Programación, resultados, suspensiones, pagos y vencimientos llegan solos al celular de delegados, árbitros, profesores y directivos.'],
         'pagos_tarjeta' => ['💳', 'Cobros con tarjeta', 'ambos', 'Sus equipos y familias le pagan con tarjeta de crédito o débito desde su celular; el sistema aplica el pago, emite el recibo y usted ve todo en su reporte de pagos.'],
         'dominio' => ['🌐', 'Dominio propio', 'ambos', 'Su página con su propia dirección (www.suliga.com) en vez de tuacademia.tukanec.com/su-liga.'],

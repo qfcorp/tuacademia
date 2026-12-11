@@ -147,6 +147,7 @@ function pie_admin(): void
 <script>/* (10 nov 2026) Los formularios con confirmación, los que abren otra pestaña y los de búsqueda (GET, también las descargas) no quedan en «Procesando…» */
 document.querySelectorAll('form[onsubmit], form[target], form:not([method]), form[method="get"], form[method="GET"]').forEach(function (f) { f.setAttribute('data-sin-ocupado', ''); });</script>
 <script src="assets/tukan-ui.js?v=1"></script>
+<?= tukan_bienvenida_html() // (11 dic 2026) Bienvenida de Tukán: saludo con WhatsApp al administrador de una cuenta nueva ?>
 </body>
 </html>
 <?php

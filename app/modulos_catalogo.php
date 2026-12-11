@@ -239,7 +239,8 @@ function modulos_de_fabrica(): array
         'acad_niveles' => [4, [], 'clases', 36], 'acad_recitales' => [3, [], 'clases', 38], 'acad_particulares' => [3, [], 'clases', 39],
         'finanzas' => [4, [], 'dinero', 40], 'pagos_tarjeta' => [5, [], 'dinero', 42], 'pago_payphone' => [4, ['esc_familias'], 'dinero', 43],
         'reservas' => [4, ['finanzas'], 'dinero', 44], 'entradas' => [5, [], 'dinero', 46], 'esc_tienda' => [3, [], 'dinero', 47], 'contabilidad' => [4, [], 'dinero', 48],
-        'redes' => [3, [], 'difusion', 50], 'publico' => [3, [], 'difusion', 52], 'avisos' => [3, [], 'difusion', 54], 'avisos_tukan' => [0, [], 'difusion', 55], 'videos' => [3, [], 'difusion', 56], 'dominio' => [2, [], 'difusion', 58],
+        'redes' => [3, [], 'difusion', 50], 'publico' => [3, [], 'difusion', 52], 'avisos' => [3, [], 'difusion', 54], 'avisos_tukan' => [0, [], 'difusion', 55], 'bienvenida_tukan' => [0, [], 'difusion', 57], // (11 dic 2026) sin precio y en todos los planes
+         'videos' => [3, [], 'difusion', 56], 'dominio' => [2, [], 'difusion', 58],
         'esc_profesores' => [4, [], 'equipo', 60],
         'carga_masiva' => [2, [], 'herramientas', 70],
         // (21 oct 2026) fuera de los planes («*» no lo trae) y de la demo. (28 oct 2026) En TuAcademia: $5 al mes en el Básico, sin contar entre los

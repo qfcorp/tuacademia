@@ -26,7 +26,7 @@ if (!function_exists('tukan_tr')) {
 /** Módulos que TODO plan trae (aunque su lista de módulos sea corta o esté vacía), sin precio y sin gastar los «módulos a elegir». Se pueden apagar por cuenta. */
 function modulos_incluidos_siempre(): array
 {
-    return ['avisos_tukan'];
+    return ['avisos_tukan', 'bienvenida_tukan']; // (11 dic 2026) + Bienvenida de Tukán (app/bienvenida_tukan.php)
 }
 
 /** Los módulos que se ofrecen y se comparan al vender (landing, comparar planes, editor de planes): sin los que todo plan trae. */

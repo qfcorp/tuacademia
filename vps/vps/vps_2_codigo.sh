@@ -59,6 +59,11 @@ if [ -f "$T/vps/configurar_ia_correo.sh" ]; then
   mkdir -p "$DESTINO/vps" && cp "$T/vps/configurar_ia_correo.sh" "$DESTINO/vps/configurar_ia_correo.sh" \
     && chown -R root:root "$DESTINO/vps" && chmod 755 "$DESTINO/vps" && chmod 644 "$DESTINO/vps/configurar_ia_correo.sh"
 fi
+# Achicar enlaces (12 dic 2026): sudo bash $DESTINO/vps/conectar_acortador.sh (el contenedor no ve /etc: lo guarda en data/tukan-acortador.env)
+if [ -f "$T/vps/conectar_acortador.sh" ]; then
+  mkdir -p "$DESTINO/vps" && cp "$T/vps/conectar_acortador.sh" "$DESTINO/vps/conectar_acortador.sh" \
+    && chown -R root:root "$DESTINO/vps" && chmod 755 "$DESTINO/vps" && chmod 644 "$DESTINO/vps/conectar_acortador.sh"
+fi
 # App de Android de Google Play (13 nov 2026): sudo bash $DESTINO/vps/app_android.sh [HUELLA_DE_GOOGLE] (se corre a mano)
 if [ -f "$T/vps/app_android.sh" ]; then
   mkdir -p "$DESTINO/vps" && cp "$T/vps/app_android.sh" "$DESTINO/vps/app_android.sh" \

@@ -26,11 +26,13 @@ $validas = ['login', 'salir', 'inicio', 'ligas', 'usuarios', 'clave', 'config', 
     'mensajes', 'recitales', 'particulares', // (TuAcademia)
     'ayuda', 'ayuda_faq', 'asistente', 'tufactura', // (9 nov 2026) Factura electrónica con TuFactura · (21 oct 2026) Ayuda con preguntas frecuentes y módulo «Asistente IA»
     'avisos_padres', // (TuAcademia, 14-oct) avisos por Telegram a los padres
-    'eliminar_cuenta']; // (7 dic 2026) Apple 5.1.1(v): eliminar la propia cuenta desde la app
+    'eliminar_cuenta', // (7 dic 2026) Apple 5.1.1(v): eliminar la propia cuenta desde la app
+    'acortador']; // (12 dic 2026) 🔗 Achicar enlaces (app/admin/acortador.php)
 if (!in_array($p, $validas, true)) {
     $p = 'inicio';
 }
 
+if ($p === 'acortador' && es_post()) acortador_tukan_revisar_post(); // (12 dic 2026) la pantalla pide JSON: token malo, sin sesión o módulo apagado → JSON 401/403
 csrf_verificar();
 // (TuAcademia) las páginas de ligas no se abren (el código sigue ahí para PRODUCTO = 'ligas')
 if (PRODUCTO === 'academia' && in_array($p, paginas_solo_ligas(), true)) $p = $p === 'config' && liga_trabajo() && es_escuela(liga_trabajo()) ? 'escuela_config' : 'inicio';

@@ -321,7 +321,7 @@ else:
         'planes (10 nov 2026, marca planes_1299_25): Básico $12,99/$64,95/$129,90 con 3 módulos a elegir y $5 cada uno más; Completo $25/$125/$250 con todo y el Asistente IA')
     chk(pj("valor(\"SELECT COUNT(*) FROM planes WHERE activo = 1 AND tipo_cuenta IN ('escuela', 'ambos')\")") == 2, 'planes: solo dos planes visibles (Básico y Completo)')
     chk(pj('catalogo_modulos("escuela")')['asistente_ia']['precio_mensual'] == 5, 'Asistente IA: $5 al mes (antes $0 por cotización)')
-    chk(pj('modulos_plan(fila("SELECT * FROM planes WHERE id = ' + PB + '"))') == ['avisos_tukan', 'bienvenida_tukan'], 'Básico: el plan no trae módulos de venta (planes.modulos = «-»; solo Avisos y Bienvenida de Tukán, que van en todos): el cliente los elige')
+    chk(pj('modulos_plan(fila("SELECT * FROM planes WHERE id = ' + PB + '"))') == ['avisos_tukan', 'bienvenida_tukan', 'acortador'], 'Básico: el plan no trae módulos de venta (planes.modulos = «-»; solo Avisos, Bienvenida y Achicar enlaces de Tukán, que van en todos): el cliente los elige')
     # --- la migración, una sola vez, con cuentas que ya existían ---
     # (la marca se borra recién al correr la migración: si no, la primera conexión la corre sola antes de crear las cuentas)
     php("q(\"" + BASICO_VIEJO + "\"); q('UPDATE planes SET precio_mensual = 19, precio_semestral = 95, precio_anual = 190 WHERE id = " + PB + "');"

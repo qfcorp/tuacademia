@@ -240,6 +240,7 @@ function modulos_de_fabrica(): array
         'finanzas' => [4, [], 'dinero', 40], 'pagos_tarjeta' => [5, [], 'dinero', 42], 'pago_payphone' => [4, ['esc_familias'], 'dinero', 43],
         'reservas' => [4, ['finanzas'], 'dinero', 44], 'entradas' => [5, [], 'dinero', 46], 'esc_tienda' => [3, [], 'dinero', 47], 'contabilidad' => [4, [], 'dinero', 48],
         'redes' => [3, [], 'difusion', 50], 'publico' => [3, [], 'difusion', 52], 'avisos' => [3, [], 'difusion', 54], 'avisos_tukan' => [0, [], 'difusion', 55], 'bienvenida_tukan' => [0, [], 'difusion', 57], // (11 dic 2026) sin precio y en todos los planes
+        'acortador' => [0, [], 'difusion', 59], // (12 dic 2026) Achicar enlaces: sin precio y en todos los planes
          'videos' => [3, [], 'difusion', 56], 'dominio' => [2, [], 'difusion', 58],
         'esc_profesores' => [4, [], 'equipo', 60],
         'carga_masiva' => [2, [], 'herramientas', 70],

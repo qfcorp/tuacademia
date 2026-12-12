@@ -57,6 +57,9 @@ function diccionario(string $idioma): array
         // (11 dic 2026) Bienvenida de Tukán (nombre y descripción del módulo), en su propio archivo
         $x = APP_DIR . '/idiomas/bienvenida_tukan.php';
         if ($d[$idioma] && is_file($x)) $d[$idioma] += (array)((include $x)[$idioma] ?? []);
+        // (12 dic 2026) Achicar enlaces (nombre y descripción del módulo y del menú), en su propio archivo
+        $x = APP_DIR . '/idiomas/acortador.php';
+        if ($d[$idioma] && is_file($x)) $d[$idioma] += (array)((include $x)[$idioma] ?? []);
         // (7 dic 2026) Eliminar mi cuenta, en su propio archivo
         $x = APP_DIR . '/idiomas/eliminar_cuenta.php';
         if ($d[$idioma] && is_file($x)) $d[$idioma] += (array)((include $x)[$idioma] ?? []);

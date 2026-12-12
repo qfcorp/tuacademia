@@ -25,12 +25,12 @@ declare(strict_types=1);
  *   - El token nunca sale en pantallas, errores ni registros.
  * Probar desde la consola:  sudo -u www-data php tukan_acortador.php probar
  *
- * Versión 1 (2026-12-11).
+ * Versión 1.1 (2026-12-12): avisos sin número de WhatsApp (apps de iPhone/Android), pantalla entera sin traducir por la página.
  */
 
 if (!function_exists('tukan_acortador_config')) {
 
-    define('TUKAN_ACORTADOR_VERSION', '1');
+    define('TUKAN_ACORTADOR_VERSION', '1.1');
     define('TUKAN_ACORTADOR_DOMINIOS', ['ir.tukansoftware.com', 'ec.qfproducciones.com', 'ir.qfcorp.pro']);
     define('TUKAN_ACORTADOR_MINIMO', 30);   // enlaces más cortos que esto no se achican
 
@@ -405,7 +405,7 @@ if (!function_exists('tukan_acortador_config')) {
                 return ['ok' => true, 'textos' => (object) $sal];
             case 'ajustes':
                 if (!tukan_acortador_opcion('admin', false)) return ['ok' => false, 'error' => tukan_acortador_t('err_admin')];
-                $ok = tukan_acortador_guardar_ajustes(['dominio' => $post['dominio_def'] ?? null, 'boton' => $post['boton'] ?? '0',
+                $ok = tukan_acortador_guardar_ajustes(['dominio' => $post['dominio_def'] ?? tukan_acortador_ajustes()['dominio'], 'boton' => $post['boton'] ?? '0',
                                                        'auto_whatsapp' => $post['auto_whatsapp'] ?? '0', 'auto_correo' => $post['auto_correo'] ?? '0']);
                 return ['ok' => $ok, 'error' => $ok ? '' : tukan_acortador_t('err_guardar'), 'ajustes' => tukan_acortador_ajustes()];
             case 'historial':
@@ -473,7 +473,7 @@ if (!function_exists('tukan_acortador_config')) {
                     . '<button class="tka-btn" type="submit">' . $T('guardar') . '</button> <span id="tka-aj-aviso"></span></form>';
             }
             $h .= '</div>' . tukan_acortador_script('pantalla');
-            return $h;
+            return '<!--notr-->' . $h . '<!--/notr-->';
         } catch (Throwable $e) {
             error_log('tukan_acortador pantalla: ' . $e->getMessage());
             return '';
@@ -540,7 +540,8 @@ if(lista.length){pedir(datos).then(function(j){if(!j.ok||!j.textos){return;}list
 var o=[];x[1].searchParams.forEach(function(v,k){if(k!=='text'){o.push(encodeURIComponent(k)+'='+encodeURIComponent(v));}});o.push('text='+encodeURIComponent(n));
 x[0].href=(x[1].protocol==='whatsapp:'?'whatsapp://send':x[1].origin+x[1].pathname)+'?'+o.join('&');x[0].dataset.tkaAchicado='1';});}).catch(function(){});}}})();
 JS;
-        return '<!--notr--><script' . tukan_acortador_nonce() . ' data-modo="' . ($modo === 'pantalla' ? 'pantalla' : 'barra') . '"' . tukan_acortador_datos_js() . '>' . $js . '</script><!--/notr-->';
+        $s = '<script' . tukan_acortador_nonce() . ' data-modo="' . ($modo === 'pantalla' ? 'pantalla' : 'barra') . '"' . tukan_acortador_datos_js() . '>' . $js . '</script>';
+        return $modo === 'pantalla' ? $s : '<!--notr-->' . $s . '<!--/notr-->';   // la pantalla ya va entera entre notr
     }
 
     // =========================================================================================== Idiomas
@@ -568,7 +569,7 @@ JS;
                      'aj_correo' => 'Achicar solos los enlaces de los correos', 'guardar' => 'Guardar', 'guardado' => 'Guardado', 'achicando' => 'Achicando...', 'uno' => 'enlace achicado', 'varios' => 'enlaces achicados',
                      'ninguno' => 'No había enlaces largos.', 'error' => 'No se pudo. Intente de nuevo.', 'sin_conexion' => 'Sin conexión. Intente de nuevo.', 'apagado' => 'Este módulo no está encendido en su cuenta.',
                      'err_url' => 'El enlace debe empezar con http:// o https:// y no tener espacios.', 'err_palabra' => 'La palabra solo puede tener letras sin tildes, números y guiones (2 a 60).',
-                     'err_config' => 'El acortador todavía no está conectado. Escríbanos por WhatsApp 098 366 2181.', 'err_token' => 'El acortador no acepta la conexión. Escríbanos por WhatsApp 098 366 2181.',
+                     'err_config' => 'El acortador todavía no está conectado en este servidor. Intente más tarde.', 'err_token' => 'El acortador no acepta la conexión ahora. Intente más tarde.',
                      'err_caido' => 'El acortador no contesta ahora. Use el enlace largo o intente en un momento.', 'err_usada' => 'Esa palabra ya está usada. Elija otra.',
                      'err_admin' => 'Solo el dueño o un administrador cambia los ajustes.', 'err_guardar' => 'No se pudo guardar.'],
             'en' => ['titulo' => 'Shorten links', 'intro' => 'Paste a long link and get a short one for WhatsApp, social media or a QR code.', 'pegar' => 'Long link', 'direccion' => 'Short address',
@@ -577,7 +578,7 @@ JS;
                      'aj_correo' => 'Shorten links in emails automatically', 'guardar' => 'Save', 'guardado' => 'Saved', 'achicando' => 'Shortening...', 'uno' => 'link shortened', 'varios' => 'links shortened',
                      'ninguno' => 'There were no long links.', 'error' => 'It did not work. Try again.', 'sin_conexion' => 'No connection. Try again.', 'apagado' => 'This module is not turned on in your account.',
                      'err_url' => 'The link must start with http:// or https:// and have no spaces.', 'err_palabra' => 'The word can only have letters without accents, numbers and hyphens (2 to 60).',
-                     'err_config' => 'The link shortener is not connected yet. Write to us on WhatsApp +593 98 366 2181.', 'err_token' => 'The link shortener refused the connection. Write to us on WhatsApp +593 98 366 2181.',
+                     'err_config' => 'The link shortener is not connected on this server yet. Try again later.', 'err_token' => 'The link shortener refused the connection. Try again later.',
                      'err_caido' => 'The link shortener is not answering now. Use the long link or try again shortly.', 'err_usada' => 'That word is already used. Choose another one.',
                      'err_admin' => 'Only the owner or an administrator can change the settings.', 'err_guardar' => 'It could not be saved.'],
             'fr' => ['titulo' => 'Raccourcir les liens', 'intro' => 'Collez un lien long et obtenez un lien court pour WhatsApp, les réseaux ou un code QR.', 'pegar' => 'Lien long', 'direccion' => 'Adresse courte',
@@ -586,7 +587,7 @@ JS;
                      'aj_correo' => 'Raccourcir automatiquement les liens des e-mails', 'guardar' => 'Enregistrer', 'guardado' => 'Enregistré', 'achicando' => 'En cours...', 'uno' => 'lien raccourci', 'varios' => 'liens raccourcis',
                      'ninguno' => 'Il n\'y avait pas de liens longs.', 'error' => 'Échec. Réessayez.', 'sin_conexion' => 'Pas de connexion. Réessayez.', 'apagado' => 'Ce module n\'est pas activé sur votre compte.',
                      'err_url' => 'Le lien doit commencer par http:// ou https:// et ne pas contenir d\'espaces.', 'err_palabra' => 'Le mot ne peut contenir que des lettres sans accents, des chiffres et des tirets (2 à 60).',
-                     'err_config' => 'Le raccourcisseur n\'est pas encore connecté. Écrivez-nous sur WhatsApp +593 98 366 2181.', 'err_token' => 'Le raccourcisseur refuse la connexion. Écrivez-nous sur WhatsApp +593 98 366 2181.',
+                     'err_config' => 'Le raccourcisseur n\'est pas encore connecté sur ce serveur. Réessayez plus tard.', 'err_token' => 'Le raccourcisseur refuse la connexion. Réessayez plus tard.',
                      'err_caido' => 'Le raccourcisseur ne répond pas. Utilisez le lien long ou réessayez bientôt.', 'err_usada' => 'Ce mot est déjà utilisé. Choisissez-en un autre.',
                      'err_admin' => 'Seul le propriétaire ou un administrateur peut modifier les réglages.', 'err_guardar' => 'Impossible d\'enregistrer.'],
             'pt' => ['titulo' => 'Encurtar links', 'intro' => 'Cole um link longo e receba um curto para WhatsApp, redes sociais ou um código QR.', 'pegar' => 'Link longo', 'direccion' => 'Endereço curto',
@@ -595,7 +596,7 @@ JS;
                      'aj_correo' => 'Encurtar automaticamente os links dos e-mails', 'guardar' => 'Salvar', 'guardado' => 'Salvo', 'achicando' => 'Encurtando...', 'uno' => 'link encurtado', 'varios' => 'links encurtados',
                      'ninguno' => 'Não havia links longos.', 'error' => 'Não deu certo. Tente de novo.', 'sin_conexion' => 'Sem conexão. Tente de novo.', 'apagado' => 'Este módulo não está ativado na sua conta.',
                      'err_url' => 'O link deve começar com http:// ou https:// e não ter espaços.', 'err_palabra' => 'A palavra só pode ter letras sem acentos, números e hífens (2 a 60).',
-                     'err_config' => 'O encurtador ainda não está conectado. Escreva-nos no WhatsApp +593 98 366 2181.', 'err_token' => 'O encurtador recusou a conexão. Escreva-nos no WhatsApp +593 98 366 2181.',
+                     'err_config' => 'O encurtador ainda não está conectado neste servidor. Tente mais tarde.', 'err_token' => 'O encurtador recusou a conexão. Tente mais tarde.',
                      'err_caido' => 'O encurtador não responde agora. Use o link longo ou tente em instantes.', 'err_usada' => 'Essa palavra já está em uso. Escolha outra.',
                      'err_admin' => 'Só o dono ou um administrador muda os ajustes.', 'err_guardar' => 'Não foi possível salvar.'],
             'it' => ['titulo' => 'Accorcia link', 'intro' => 'Incolla un link lungo e ricevi un link corto per WhatsApp, i social o un codice QR.', 'pegar' => 'Link lungo', 'direccion' => 'Indirizzo corto',
@@ -604,7 +605,7 @@ JS;
                      'aj_correo' => 'Accorcia automaticamente i link delle e-mail', 'guardar' => 'Salva', 'guardado' => 'Salvato', 'achicando' => 'Accorciando...', 'uno' => 'link accorciato', 'varios' => 'link accorciati',
                      'ninguno' => 'Non c\'erano link lunghi.', 'error' => 'Non è riuscito. Riprova.', 'sin_conexion' => 'Nessuna connessione. Riprova.', 'apagado' => 'Questo modulo non è attivo nel tuo account.',
                      'err_url' => 'Il link deve iniziare con http:// o https:// e non avere spazi.', 'err_palabra' => 'La parola può avere solo lettere senza accenti, numeri e trattini (da 2 a 60).',
-                     'err_config' => 'L\'accorciatore non è ancora collegato. Scrivici su WhatsApp +593 98 366 2181.', 'err_token' => 'L\'accorciatore ha rifiutato la connessione. Scrivici su WhatsApp +593 98 366 2181.',
+                     'err_config' => 'L\'accorciatore non è ancora collegato su questo server. Riprova più tardi.', 'err_token' => 'L\'accorciatore ha rifiutato la connessione. Riprova più tardi.',
                      'err_caido' => 'L\'accorciatore non risponde ora. Usa il link lungo o riprova tra poco.', 'err_usada' => 'Quella parola è già usata. Scegline un\'altra.',
                      'err_admin' => 'Solo il proprietario o un amministratore può cambiare le impostazioni.', 'err_guardar' => 'Impossibile salvare.'],
         ];

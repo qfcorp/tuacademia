@@ -55,7 +55,7 @@ $fin = function () use ($proc, $TMP) { $st = proc_get_status($proc); if ($st['ru
 register_shutdown_function(function () use (&$fin) { $fin(); });   // también si la prueba se cae a la mitad
 
 echo "== La pieza ==\n";
-chk(hash_file('sha256', 'app/tukan_acortador.php') === '988c981c17305bc499260c577a90193b6c6d766c95c654a122a31606a5986bf5', 'app/tukan_acortador.php es la versión 1 de tukan-central, sin cambios');
+chk(hash_file('sha256', 'app/tukan_acortador.php') === 'd2bb77135e489c7f05844770e0c3b3e0c39e6b04c409ecebd3cf784e16d702d5', 'app/tukan_acortador.php es la versión 1.1 de tukan-central, sin cambios');
 chk(str_contains((string)shell_exec('TUKAN_ACORTADOR_ENV=data/tukan-acortador.env ' . escapeshellarg(PHP_BINARY) . ' app/tukan_acortador.php probar 2>&1'), 'ACORTADOR: FUNCIONA'), 'php app/tukan_acortador.php probar (con data/tukan-acortador.env) → ACORTADOR: FUNCIONA');
 chk(acortador_tukan_env() === RAIZ . '/data/tukan-acortador.env', 'lee data/tukan-acortador.env (lo que ve el contenedor)');
 

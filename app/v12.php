@@ -54,6 +54,8 @@ function modulos_sistema_base(): array
         'avisos_tukan' => ['🔔', 'Avisos de Tukán', 'ambos', 'Las novedades, promociones y recordatorios de Tukán Software llegan a los administradores en una ventana al entrar (una por día) y en la campanita. Va en todos los planes y no cuesta; se puede apagar.'],
         // (11 dic 2026) Bienvenida de Tukán: saludo con WhatsApp de soporte a quien crea una cuenta nueva (app/bienvenida_tukan.php). Sin precio, en todos los planes; se apaga por cuenta.
         'bienvenida_tukan' => ['👋', 'Bienvenida de Tukán', 'ambos', 'Al crear la cuenta, saluda al dueño y le ofrece ayuda de Tukán Software por WhatsApp en sus primeros pasos. Va en todos los planes; se puede apagar.'],
+        // (12 dic 2026) 🔗 Achicar enlaces con el acortador de Tukán (app/acortador_tukan.php). Sin precio, en todos los planes; se apaga por cuenta.
+        'acortador' => ['🔗', 'Achicar enlaces', 'ambos', 'Enlaces cortos con el acortador de Tukán para WhatsApp, redes o un código QR; los botones de WhatsApp y los correos salen con los enlaces achicados. Va en todos los planes; se puede apagar.'],
         'avisos' => ['📲', 'Avisos por Telegram', 'ambos', 'Programación, resultados, suspensiones, pagos y vencimientos llegan solos al celular de delegados, árbitros, profesores y directivos.'],
         'pagos_tarjeta' => ['💳', 'Cobros con tarjeta', 'ambos', 'Sus equipos y familias le pagan con tarjeta de crédito o débito desde su celular; el sistema aplica el pago, emite el recibo y usted ve todo en su reporte de pagos.'],
         'dominio' => ['🌐', 'Dominio propio', 'ambos', 'Su página con su propia dirección (www.suliga.com) en vez de tuacademia.tukanec.com/su-liga.'],
@@ -108,6 +110,7 @@ function modulo_de_pagina(string $p): string
         'pedidos' => 'inscripcion', 'mi_rol' => 'esc_profesores', 'avisos_padres' => 'avisos', // (Anexo B) páginas que faltaban
         'asistente' => 'asistente_ia', // (21 oct 2026)
         'recitales' => 'acad_recitales', 'particulares' => 'acad_particulares', // (TuAcademia)
+        'acortador' => 'acortador', // (12 dic 2026) 🔗 Achicar enlaces: con el módulo apagado no hay pantalla
     ][$p] ?? ($p === 'examenes' && es_academia() ? 'acad_niveles' : '');
 }
 

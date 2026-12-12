@@ -73,6 +73,9 @@ function enviar_correo(string $para, string $asunto, string $titulo, array $parr
 {
     if (!smtp_configurado() || !filter_var($para, FILTER_VALIDATE_EMAIL)) return false;
     if ($liga_id && liga_id_eliminada($liga_id)) return false; // (Anexo A) cuenta en la papelera: no se le mandan correos
+    // (12 dic 2026) 🔗 Achicar enlaces: con la cuenta ($liga_id) los enlaces largos salen cortos (módulo «acortador» y su ajuste «correos»);
+    // nunca en correos con contraseña, códigos o verificación (acortador_tukan_correo_privado) ni sin cuenta (los que van al equipo de Tukán)
+    if (function_exists('acortador_tukan_correo')) [$parrafos, $boton] = acortador_tukan_correo($asunto, $parrafos, $boton, $liga_id);
     try {
         smtp_enviar($para, $asunto, correo_texto($titulo, $parrafos, $boton), correo_html($titulo, $parrafos, $boton));
         return true;

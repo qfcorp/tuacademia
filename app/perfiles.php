@@ -63,6 +63,7 @@ function area_pagina(string $p): string
     return [
         'inicio' => '*', 'seguridad' => '*', 'clave' => '*', 'eliminar_cuenta' => '*', 'salir' => '*', 'login' => '*',
         'ayuda' => '*', 'ayuda_faq' => 'super', 'asistente' => '*', // (21 oct 2026) cada función del asistente revisa su área
+        'acortador' => '*', // (12 dic 2026) Achicar enlaces: todos los perfiles de la cuenta (los Ajustes solo el administrador)
         'equipos' => 'equipos', 'equipo' => 'equipos', 'jugador' => 'equipos', 'carnets' => 'equipos', 'importar' => 'equipos',
         'inscripciones' => 'inscripciones',
         'torneos' => 'campeonatos', 'torneo' => 'campeonatos', 'carrera' => 'campeonatos', 'duelo' => 'campeonatos', 'bolos' => 'campeonatos', 'pruebas' => 'campeonatos', 'indiv' => 'campeonatos', 'programar' => 'campeonatos',

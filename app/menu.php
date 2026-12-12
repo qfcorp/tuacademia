@@ -147,6 +147,7 @@ function menu_panel(): array
     if (!es_super()) $cu[] = $it('admin.php?p=eliminar_cuenta', 'Eliminar mi cuenta', '🗑', ['eliminar_cuenta'], 'Borrar mi usuario'); // (7 dic 2026) Apple 5.1.1(v)
     // (21 oct 2026) Ayuda con preguntas frecuentes (todos) y el módulo extra «Asistente IA»
     if ($liga && modulo_menu($liga, 'asistente_ia')) $cu[] = $it('admin.php?p=asistente', 'Asistente IA', '✨', ['asistente'], ia_modo($liga) === 'escuelas' || ia_modo($liga) === 'academia' ? 'Informe para los padres y cobro amable' : 'Crónica del partido y hoja de vocalía');
+    if ($liga && modulo_activo($liga, 'acortador')) $cu[] = $it('admin.php?p=acortador', 'Achicar enlaces', '🔗', ['acortador'], 'Enlaces cortos para WhatsApp, redes o un QR'); // (12 dic 2026) solo con el módulo encendido
     $cu[] = $it('admin.php?p=ayuda', 'Ayuda', '❓', ['ayuda', 'ayuda_faq'], 'Pregunte cómo se hace algo');
     // (v27) Ayuda, soporte y novedades
     if (!es_super() && $liga && in_array($u['rol'], ['liga'], true)) {

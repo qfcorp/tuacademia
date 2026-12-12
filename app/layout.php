@@ -148,6 +148,7 @@ function pie_admin(): void
 document.querySelectorAll('form[onsubmit], form[target], form:not([method]), form[method="get"], form[method="GET"]').forEach(function (f) { f.setAttribute('data-sin-ocupado', ''); });</script>
 <script src="assets/tukan-ui.js?v=1"></script>
 <?= tukan_bienvenida_html() // (11 dic 2026) Bienvenida de Tukán: saludo con WhatsApp al administrador de una cuenta nueva ?>
+<?= acortador_tukan_ios(tukan_acortador_html()) // (12 dic 2026) 🔗 Achicar enlaces: botón bajo las cajas de texto y botones «Enviar por WhatsApp» con enlaces cortos (módulo «acortador») ?>
 </body>
 </html>
 <?php

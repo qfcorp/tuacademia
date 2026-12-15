@@ -742,6 +742,24 @@ SQL);
 const REVISOR_GOOGLE_CORREO = 'revisor.google@tukanec.com';
 const REVISOR_GOOGLE_ACADEMIA = 'Academia Ejemplo Tukán';
 const REVISOR_GOOGLE_SLUG = 'academia-ejemplo-tukan';
+// (15 dic 2026) Apple 2.1(a) «no pudimos entrar a las cuentas de Padres y de Academia»: el revisor recibe UNA cuenta por cada tipo de acceso,
+// todas en la academia de ejemplo: dueño (REVISOR_GOOGLE_CORREO), profesor (REVISOR_PROFESOR_CORREO, misma clave) y portal de padres
+// (cédula REVISOR_PADRE_CEDULA + PIN sacado de la misma clave con revisor_pin_padres(); tukan-iphone publicar_app_store.py usa la MISMA regla).
+const REVISOR_PROFESOR_CORREO = 'profesor.revisor@tukanec.com';
+const REVISOR_PADRE_CEDULA = '0999999999';
+
+/** PIN del portal de padres del revisor: los últimos 6 dígitos de la clave (si tiene 4 o más); si no, 2580. */
+function revisor_pin_padres(string $clave): string
+{
+    $d = preg_replace('/\D+/', '', $clave);
+    return strlen($d) >= 4 ? substr($d, -6) : '2580';
+}
+
+/** ¿Es una de las cuentas del revisor de las tiendas (dueño o profesor)? Su «Eliminar mi cuenta» es SIMULADA. */
+function es_correo_revisor(string $email): bool
+{
+    return in_array(mb_strtolower(trim($email)), [REVISOR_GOOGLE_CORREO, REVISOR_PROFESOR_CORREO], true);
+}
 
 /** Academia de ejemplo del revisor (null si no existe). */
 function revisor_google_academia(): ?array
@@ -763,6 +781,8 @@ function revisor_google_revisar(?array $l): void
     if ($u && $u['rol'] === 'super') throw new RuntimeException('El correo ' . REVISOR_GOOGLE_CORREO . ' es de un superadministrador: no se toca.');
     if ($l && ($l['origen'] ?? '') !== 'google_play') throw new RuntimeException('La dirección ' . REVISOR_GOOGLE_SLUG . ' es de otra academia (no la del revisor): no se toca.');
     if ($u && (!$l || (int)$u['liga_id'] !== (int)$l['id'])) throw new RuntimeException('El correo ' . REVISOR_GOOGLE_CORREO . ' es de otra cuenta: no se toca.');
+    $p = fila('SELECT * FROM usuarios WHERE lower(email) = ?', [REVISOR_PROFESOR_CORREO]);
+    if ($p && ($p['rol'] === 'super' || !$l || (int)$p['liga_id'] !== (int)$l['id'])) throw new RuntimeException('El correo ' . REVISOR_PROFESOR_CORREO . ' es de otra cuenta: no se toca.');
 }
 
 /**
@@ -785,16 +805,29 @@ function revisor_google_crear(): array
         ],
         'semilla' => 'revisor-google',
     ]);
-    sin_auditoria(function () use ($lid): void {
+    sin_auditoria(function () use ($lid, $clave): void {
         q("UPDATE ligas SET contacto_nombre = 'Revisión de Google Play', es_prueba = 0, es_demo = 0, notas_admin = ? WHERE id = ?",
             ['Cuenta de ejemplo para el revisor de Google Play (datos inventados, sin pagos a Tukán). Se borra con: php app/revisor_google.php borrar', $lid]);
         q("UPDATE usuarios SET perfil = 'admin', totp_activo = 0, totp_secreto = '' WHERE liga_id = ? AND lower(email) = ?", [$lid, REVISOR_GOOGLE_CORREO]);
         // Sin teléfonos que puedan ser de alguien de verdad (los botones de WhatsApp de «Mensajes de hoy» van a un número de ejemplo)
         q("UPDATE esc_alumnos SET representante_telefono = '0990000000', emergencia_telefono = '0990000000' WHERE liga_id = ?", [$lid]);
         q("UPDATE esc_profesores SET telefono = '' WHERE liga_id = ?", [$lid]);
+        // Profesor (misma clave que el dueño): la primera profesora de la academia de ejemplo
+        $prof = fila('SELECT * FROM esc_profesores WHERE liga_id = ? ORDER BY id LIMIT 1', [$lid]);
+        if ($prof) {
+            $uid = usuario_demo(REVISOR_PROFESOR_CORREO, (string)$prof['nombre'], 'liga', $lid, ['perfil' => 'profesor']);
+            q("UPDATE usuarios SET clave = ?, totp_activo = 0, totp_secreto = '' WHERE id = ?", [password_hash($clave, PASSWORD_DEFAULT), $uid]);
+            q('UPDATE esc_profesores SET usuario_id = ? WHERE id = ?', [$uid, $prof['id']]);
+        }
+        // Portal de padres: la familia de ejemplo (2 hijas) pasa a la cédula del revisor, con su PIN ya creado
+        $vieja = (string)valor("SELECT representante_cedula FROM esc_alumnos WHERE liga_id = ? AND apellidos = 'Andrade Proaño' ORDER BY id LIMIT 1", [$lid])
+            ?: (string)valor("SELECT representante_cedula FROM esc_alumnos WHERE liga_id = ? AND representante_cedula <> '' ORDER BY id LIMIT 1", [$lid]);
+        if ($vieja !== '') q('UPDATE esc_alumnos SET representante_cedula = ? WHERE liga_id = ? AND representante_cedula = ?', [REVISOR_PADRE_CEDULA, $lid, $vieja]);
+        q('DELETE FROM esc_familias WHERE liga_id = ? AND cedula IN (?, ?)', [$lid, $vieja, REVISOR_PADRE_CEDULA]);
+        q("INSERT INTO esc_familias (liga_id, cedula, pin, codigo, ultimo) VALUES (?, ?, ?, '', '')", [$lid, REVISOR_PADRE_CEDULA, password_hash(revisor_pin_padres($clave), PASSWORD_DEFAULT)]);
     });
     bitacora_evento('ligas', 'Creó la cuenta de ejemplo para el revisor de Google Play (' . REVISOR_GOOGLE_CORREO . ')', $lid, $lid);
-    return ['clave' => $clave, 'liga_id' => $lid, 'plan' => (string)($pl['nombre'] ?? ''), 'vence' => $vence,
+    return ['clave' => $clave, 'liga_id' => $lid, 'pin_padres' => revisor_pin_padres($clave), 'plan' => (string)($pl['nombre'] ?? ''), 'vence' => $vence,
         'alumnos' => (int)valor('SELECT COUNT(*) FROM esc_alumnos WHERE liga_id = ?', [$lid]),
         'cursos' => (int)valor('SELECT COUNT(*) FROM esc_grupos WHERE liga_id = ?', [$lid])];
 }

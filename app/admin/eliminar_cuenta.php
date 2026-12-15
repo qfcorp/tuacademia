@@ -48,7 +48,7 @@ $u = fila('SELECT * FROM usuarios WHERE id = ?', [(int)usuario()['id']]);
 $mirando = !empty(usuario()['vista_super']); // el súper mirando como otra persona: nunca borra
 $liga = $u && $u['liga_id'] ? fila('SELECT * FROM ligas WHERE id = ?', [(int)$u['liga_id']]) : null;
 $es_super_u = ($u['rol'] ?? '') === 'super' || es_super();
-$es_revisor = $u && mb_strtolower((string)$u['email']) === REVISOR_GOOGLE_CORREO;
+$es_revisor = $u && es_correo_revisor((string)$u['email']); // (15 dic 2026) dueño o profesor del revisor
 $otros_admins = $u ? (int)valor("SELECT COUNT(*) FROM usuarios WHERE liga_id = ? AND rol = 'liga' AND perfil = 'admin' AND activo = 1 AND id <> ?", [(int)($u['liga_id'] ?? 0), (int)$u['id']]) : 0;
 $cierra = $liga && !$es_super_u && es_admin_activo_liga($u) && $otros_admins === 0;
 $bloqueo = $es_super_u ? 'super' : ($mirando ? 'mirando' : ($liga ? '' : 'sin_cuenta'));

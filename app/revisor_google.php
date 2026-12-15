@@ -35,6 +35,9 @@ try {
         echo "\nCopia esto en Google Play Console -> Contenido de la app -> Acceso a la app:\n";
         echo "  Usuario:    " . REVISOR_GOOGLE_CORREO . "\n";
         echo "  Contrasena: " . $r['clave'] . "\n";
+        echo "Otras cuentas para el revisor (Apple pide una por cada tipo de acceso):\n";
+        echo "  Profesor:          " . REVISOR_PROFESOR_CORREO . " (la misma contrasena)\n";
+        echo "  Portal de padres:  cedula " . REVISOR_PADRE_CEDULA . ", clave " . $r['pin_padres'] . "\n";
         echo "\n(La contrasena no se guarda en ningun lado: si la pierdes, corre otra vez 'crear'.)\n";
         echo "Pruebala entrando en " . $sitio . "/admin.php?p=login\n\n";
         exit(0);

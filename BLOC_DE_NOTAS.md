@@ -758,3 +758,16 @@ enlaces para pedir demo o comprar. Lo que la academia cobra a SUS alumnos (pensi
 
 - (11 dic 2026) **Bienvenida de Tukán**: saludo con botón a WhatsApp de soporte para el administrador de una cuenta de 30 días o menos (`ligas.creado`). Módulo `bienvenida_tukan` sin precio, en todos los planes (`modulos_incluidos_siempre()`). Archivos: `app/tukan_bienvenida.php` (copia sin cambios), `app/bienvenida_tukan.php`, `app/idiomas/bienvenida_tukan.php`; prueba `pruebas/bienvenida_tukan/prueba_bienvenida.php` (36/36). Se ajustaron `prueba_modulos.py` y `prueba_central_v2.py` (el Básico «-» ahora trae también `bienvenida_tukan`). Detalle en README_GITHUB.md.
 - (12 dic 2026) **🔗 Achicar enlaces**: pantalla Mi cuenta → Achicar enlaces, botón bajo las cajas de texto y correos achicados (salvo contraseñas y accesos), con la pieza común `app/tukan_acortador.php` (copia sin cambios) y `app/acortador_tukan.php`. Módulo `acortador` sin precio, en todos los planes. Servidor: `sudo bash /var/www/tuacademia/vps/conectar_acortador.sh` (deja `data/tukan-acortador.env`, que el contenedor sí ve). Prueba `pruebas/acortador_tukan/prueba_acortador.php`. Se ajustaron `prueba_modulos.py` y `prueba_central_v2.py` (el Básico «-» trae también `acortador`). Detalle en README_GITHUB.md.
+
+## 15 dic 2026 — Apple rechazó otra vez la app de iPhone (2.1(a): cuentas de Padres y de Academia)
+
+Apple (12 dic) dijo que no pudo entrar a las cuentas de **Padres** y de **Academia**: quiere una cuenta por cada tipo de acceso.
+Ahora `php app/revisor_google.php crear` (lo corre `clave_revisor.sh` de tukan-iphone) arma en la Academia Ejemplo Tukán:
+- **Dueño**: revisor.google@tukanec.com con la clave del revisor (como antes).
+- **Profesor**: profesor.revisor@tukanec.com con **la misma clave** (la profesora Lucía Mena).
+- **Portal de padres**: cédula **0999999999** y clave = los **últimos 6 números** de la clave del revisor (si tiene menos de 4 números: 2580).
+  La familia de ejemplo (Emilia y Renata Andrade Proaño) pasa a esa cédula. La misma regla la usa tukan-iphone para escribirle la clave a Apple.
+- «Eliminar mi cuenta» es **simulada** para las 3 (solo cierra la sesión), así el siguiente revisor puede entrar.
+- Prueba: `bash pruebas/v38/reiniciar.sh && python3 pruebas/app_iphone/prueba_revisor_cuentas.py` (29/29).
+- Servidor: `cd $HOME/tuacademia && git pull && cd $HOME && sudo bash tuacademia/vps/vps/vps_2_codigo.sh` y después correr otra vez
+  `clave_revisor.sh` (pide la clave del revisor dos veces) para que se creen el profesor y la familia.

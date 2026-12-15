@@ -55,6 +55,12 @@ if (es_post()) {
             if (demasiados_intentos('familia', 10, '-15 minutes')) throw new RuntimeException('Demasiados intentos. Espere 15 minutos.');
             if (!password_verify(post('pin'), (string)$fam['pin'])) { anotar_intento('familia'); throw new RuntimeException('Su clave actual no es correcta.'); }
             if (trim(post('confirmar')) !== 'ELIMINAR') throw new RuntimeException('Para continuar escriba ELIMINAR en el recuadro.');
+            if (defined('REVISOR_GOOGLE_SLUG') && ($liga['slug'] ?? '') === REVISOR_GOOGLE_SLUG) { // (15 dic 2026) familia del revisor de las tiendas: eliminación SIMULADA
+                bitacora_evento('seguridad', 'Eliminación SIMULADA de la cuenta de padres del revisor de la tienda: solo se cerró la sesión', (int)$liga['id'], (int)$fam['id']);
+                unset($_SESSION['familia']);
+                flash('Su cuenta de padres fue eliminada. Ya no puede entrar al portal con esa clave.');
+                ir('familia.php');
+            }
             q('DELETE FROM acad_tg_chats WHERE familia_id = ?', [$fam['id']]);
             q("UPDATE esc_familias SET pin = '', codigo = '', tg_codigo = '' WHERE id = ?", [$fam['id']]);
             bitacora_evento('seguridad', 'La familia (C.I. ' . $fam['cedula'] . ') eliminó su cuenta del portal de padres', (int)$liga['id'], (int)$fam['id']);

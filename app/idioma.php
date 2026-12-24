@@ -272,12 +272,13 @@ function traducir_html(string $html, string $idioma): string
             continue;
         }
         // Textos entre etiquetas
-        $p = preg_replace_callback('/>([^<>]+)</u', function ($m) use ($idioma) {
-            $raw = $m[1];
+        // (24 dic 2026) también el texto que queda junto a un <code>, <svg>, etc. (principio o final del pedazo)
+        $p = preg_replace_callback('/(>|\A)([^<>]+)(?=<|\z)/u', function ($m) use ($idioma) {
+            $raw = $m[2];
             if (!preg_match('/\p{L}{2}/u', $raw)) return $m[0];
             $txt = html_entity_decode($raw, ENT_QUOTES | ENT_HTML5, 'UTF-8');
             $tr = tr($txt, $idioma);
-            return $tr === $txt ? $m[0] : '>' . htmlspecialchars($tr, ENT_NOQUOTES, 'UTF-8') . '<';
+            return $tr === $txt ? $m[0] : $m[1] . htmlspecialchars($tr, ENT_NOQUOTES, 'UTF-8');
         }, $p);
         // Atributos visibles
         $p = preg_replace_callback('/\b(placeholder|title|aria-label|alt|data-confirmar|data-ocupado)="([^"]*)"/u', function ($m) use ($idioma) {

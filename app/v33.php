@@ -25,13 +25,13 @@ function correos_super(): array
 }
 
 /** Plantilla HTML sencilla (se ve bien en Gmail, Outlook y el celular). $parrafos: textos (se escapan); $boton: ['texto', 'url'] opcional. */
-function correo_html(string $titulo, array $parrafos, ?array $boton = null, string $pie = ''): string
+function correo_html(string $titulo, array $parrafos, ?array $boton = null, string $pie = '', string $idioma = 'es'): string
 {
     $color = '#0b6e4f';
     $h = '<!doctype html><html><body style="margin:0;padding:0;background:#f3f4f2;font-family:Arial,Helvetica,sans-serif;color:#1f2a26">'
         . '<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f3f4f2;padding:24px 0"><tr><td align="center">'
         . '<table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:12px;overflow:hidden">'
-        . '<tr><td style="background:' . $color . ';padding:18px 24px;color:#fff;font-size:20px;font-weight:bold">' . e(marca()) . '<span style="font-size:13px;font-weight:normal;opacity:.85"> · ' . (PRODUCTO === 'academia' ? 'Academias' : 'Ligas y escuelas deportivas') . '</span></td></tr>'
+        . '<tr><td style="background:' . $color . ';padding:18px 24px;color:#fff;font-size:20px;font-weight:bold">' . e(marca()) . '<span style="font-size:13px;font-weight:normal;opacity:.85"> · ' . e(tr(PRODUCTO === 'academia' ? 'Academias' : 'Ligas y escuelas deportivas', $idioma)) . '</span></td></tr>'
         . '<tr><td style="padding:24px 24px 8px"><h1 style="margin:0 0 12px;font-size:22px;color:#0f2a22">' . e($titulo) . '</h1>';
     foreach ($parrafos as $p) {
         if (is_array($p)) { // lista de pares [etiqueta, valor]
@@ -42,7 +42,7 @@ function correo_html(string $titulo, array $parrafos, ?array $boton = null, stri
             $h .= '<p style="margin:0 0 12px;font-size:15px;line-height:1.5">' . nl2br(e($p)) . '</p>';
         }
     }
-    if ($boton) $h .= '<p style="margin:18px 0"><a href="' . e($boton[1]) . '" style="display:inline-block;background:' . $color . ';color:#fff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px;font-size:15px">' . e($boton[0]) . '</a><br><span style="font-size:12px;color:#5c6b66">o copie esta dirección: ' . e($boton[1]) . '</span></p>';
+    if ($boton) $h .= '<p style="margin:18px 0"><a href="' . e($boton[1]) . '" style="display:inline-block;background:' . $color . ';color:#fff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:999px;font-size:15px">' . e($boton[0]) . '</a><br><span style="font-size:12px;color:#5c6b66">' . e(tr('o copie esta dirección:', $idioma)) . ' ' . e($boton[1]) . '</span></p>';
     $h .= '</td></tr><tr><td style="padding:12px 24px 22px;font-size:12px;color:#7a8580;border-top:1px solid #e6e8e4">' . nl2br(e($pie !== '' ? $pie : pie_correo())) . '</td></tr></table></td></tr></table></body></html>';
     return $h;
 }
@@ -76,8 +76,21 @@ function enviar_correo(string $para, string $asunto, string $titulo, array $parr
     // (12 dic 2026) 🔗 Achicar enlaces: con la cuenta ($liga_id) los enlaces largos salen cortos (módulo «acortador» y su ajuste «correos»);
     // nunca en correos con contraseña, códigos o verificación (acortador_tukan_correo_privado) ni sin cuenta (los que van al equipo de Tukán)
     if (function_exists('acortador_tukan_correo')) [$parrafos, $boton] = acortador_tukan_correo($asunto, $parrafos, $boton, $liga_id);
+    // (24 dic 2026) el correo sale en el idioma del destinatario (se traduce después de achicar, que revisa el texto en español)
+    $idioma = idioma_correo($para, $liga_id);
+    $pie = '';
+    if ($idioma !== 'es') {
+        $asunto = tr($asunto, $idioma);
+        $titulo = tr($titulo, $idioma);
+        foreach ($parrafos as $i => $p) {
+            if (!is_array($p)) $parrafos[$i] = tr_lineas((string)$p, $idioma);
+            else foreach ($p as $j => [$k, $v]) $parrafos[$i][$j] = [tr((string)$k, $idioma), tr_lineas((string)$v, $idioma)];
+        }
+        if ($boton) $boton[0] = tr($boton[0], $idioma);
+        $pie = tr_lineas(pie_correo(), $idioma);
+    }
     try {
-        smtp_enviar($para, $asunto, correo_texto($titulo, $parrafos, $boton), correo_html($titulo, $parrafos, $boton));
+        smtp_enviar($para, $asunto, correo_texto($titulo, $parrafos, $boton, $pie), correo_html($titulo, $parrafos, $boton, $pie, $idioma));
         return true;
     } catch (Throwable $ex) {
         error_log('correo a ' . $para . ': ' . $ex->getMessage());

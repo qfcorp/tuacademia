@@ -78,9 +78,45 @@ function tr(string $texto, ?string $idioma = null): string
     [$_, $ini, $t, $fin] = $m;
     if ($t === '' || !preg_match('/\p{L}{2}/u', $t)) return $texto;
     $t1 = preg_replace('/\s+/u', ' ', $t);
-    $r = tr_buscar($t1, $dic);
+    $r = $dic[$t1] ?? null;
+    if ($r === null && $idioma === 'en') $r = tr_fechas($t1, $dic); // (24 dic 2026) fechas escritas en español
+    if ($r === null) $r = tr_buscar($t1, $dic);
     if ($r === null && !empty(CFG['idioma_faltantes'])) idioma_anotar_faltante($t1); // (v30) solo en la copia de desarrollo
     return $r === null ? $texto : $ini . $r . $fin;
+}
+
+/**
+ * (24 dic 2026) Fechas en español dentro de un texto ("sáb 20 dic", "5 de diciembre de 2026", "Dic 2026") al inglés.
+ * El texto se busca en el diccionario con {f} en el lugar de cada fecha: "Historial de {f}". Devuelve null si no hay fechas.
+ */
+function tr_fechas(string $t, array $dic): ?string
+{
+    static $meses = ['enero' => 'January', 'febrero' => 'February', 'marzo' => 'March', 'abril' => 'April', 'mayo' => 'May', 'junio' => 'June', 'julio' => 'July',
+        'agosto' => 'August', 'septiembre' => 'September', 'octubre' => 'October', 'noviembre' => 'November', 'diciembre' => 'December'];
+    static $cortos = ['ene' => 'Jan', 'feb' => 'Feb', 'mar' => 'Mar', 'abr' => 'Apr', 'may' => 'May', 'jun' => 'Jun', 'jul' => 'Jul', 'ago' => 'Aug', 'sep' => 'Sep', 'oct' => 'Oct', 'nov' => 'Nov', 'dic' => 'Dec'];
+    static $dias = ['lunes' => 'Monday', 'martes' => 'Tuesday', 'miércoles' => 'Wednesday', 'jueves' => 'Thursday', 'viernes' => 'Friday', 'sábado' => 'Saturday', 'domingo' => 'Sunday',
+        'lun' => 'Mon', 'mar' => 'Tue', 'mié' => 'Wed', 'jue' => 'Thu', 'vie' => 'Fri', 'sáb' => 'Sat', 'dom' => 'Sun'];
+    $mes = implode('|', array_keys($meses));
+    $mc = implode('|', array_keys($cortos));
+    $re = '/(?<![\p{L}\d])(?:'
+        . '(?:(?<d1>(?i:lunes|martes|miércoles|jueves|viernes|sábado|domingo)),? )?(?<n1>\d{1,2}) de (?<m1>' . $mes . ')(?: (?:de |del )?(?<a1>\d{4}))?'
+        . '|(?:(?<d2>(?i:lun|mar|mié|jue|vie|sáb|dom)),? )?(?<n2>\d{1,2}) (?<m2>' . $mc . ')(?: (?<a2>\d{4}))?'
+        . '|(?<m3>(?i:' . $mes . '|' . $mc . ')) (?:de )?(?<a3>\d{4})'
+        . ')(?!\p{L})/u'; // los meses en minúscula: "Club 10 de Agosto" es un nombre, no una fecha
+    $fechas = [];
+    $k = preg_replace_callback($re, function ($m) use (&$fechas, $meses, $cortos, $dias) {
+        $min = fn($x) => mb_strtolower((string)($m[$x] ?? ''));
+        if ($min('m1') !== '') $f = ($min('d1') !== '' ? $dias[$min('d1')] . ', ' : '') . $meses[$min('m1')] . ' ' . $m['n1'] . (($m['a1'] ?? '') !== '' ? ', ' . $m['a1'] : '');
+        elseif ($min('m2') !== '') $f = ($min('d2') !== '' ? $dias[$min('d2')] . ' ' : '') . $m['n2'] . ' ' . $cortos[$min('m2')] . (($m['a2'] ?? '') !== '' ? ' ' . $m['a2'] : '');
+        else $f = ($meses[$min('m3')] ?? $cortos[$min('m3')]) . ' ' . $m['a3'];
+        $fechas[] = $f;
+        return '{f}';
+    }, $t);
+    if ($k === null || !$fechas) return null;
+    $r = tr_buscar($k, $dic);
+    $r = $r ?? tr_buscar($t, $dic) ?? $k; // sin entrada para la frase: se cambian al menos las fechas
+    $i = 0;
+    return preg_replace_callback('/\{f\}/', function () use (&$i, $fechas) { return $fechas[$i++] ?? ''; }, $r);
 }
 
 /** (v30) Solo para desarrollo (config 'idioma_faltantes' => archivo): anota los textos que no tienen traducción. */
@@ -117,10 +153,11 @@ function tr_buscar(string $t, array $dic, int $nivel = 0): ?string
         if ($x !== null) return $x . ':';
     }
     // Plantillas con {s} (texto variable): "Resumen de {s}"
-    foreach (plantillas_idioma($dic) as [$re, $dest]) {
+    foreach (plantillas_idioma($dic) as [$re, $dest, $tipos]) {
         if (preg_match($re, $t, $m)) {
-            $i = 1;
-            return preg_replace_callback('/\{s\}/', function () use (&$i, $m) { return $m[$i++] ?? ''; }, $dest);
+            $val = ['{s}' => [], '{n}' => []];
+            foreach ($tipos as $j => $tipo) $val[$tipo][] = $m[$j + 1] ?? '';
+            return preg_replace_callback('/\{[sn]\}/', function ($x) use (&$val) { return array_shift($val[$x[0]]) ?? ''; }, $dest);
         }
     }
     // Partes separadas con " · "
@@ -145,22 +182,81 @@ function tr_buscar(string $t, array $dic, int $nivel = 0): ?string
 function plantillas_idioma(array $dic): array
 {
     static $cache = [];
-    $k = spl_object_id((object)[]) && isset($dic['__id']) ? $dic['__id'] : md5((string)count($dic) . (string)array_key_first($dic));
+    $k = md5(count($dic) . '|' . array_key_first($dic) . '|' . reset($dic));
     if (isset($cache[$k])) return $cache[$k];
     $out = [];
     foreach ($dic as $es => $tr) {
+        $es = (string)$es;
         if (!str_contains($es, '{s}')) continue;
-        $re = '/^' . str_replace('\\{s\\}', '(.+?)', preg_quote($es, '/')) . '$/u';
-        $out[] = [$re, $tr];
+        preg_match_all('/\{[sn]\}/', $es, $tipos);
+        $re = '/^' . str_replace(['\\{s\\}', '\\{n\\}'], ['(.+?)', '(\\d+(?:[.,]\\d+)*)'], preg_quote($es, '/')) . '$/u';
+        $out[] = [$re, $tr, $tipos[0], mb_strlen(preg_replace('/\{[sn]\}/', '', $es))];
     }
-    return $cache[$k] = $out;
+    usort($out, fn($a, $b) => $b[3] <=> $a[3]); // primero las plantillas con más texto fijo (las más precisas)
+    return $cache[$k] = array_map(fn($x) => [$x[0], $x[1], $x[2]], $out);
+}
+
+/**
+ * (24 dic 2026) Idioma de un correo: el de la cuenta del destinatario; si no eligió, el de su liga o escuela.
+ * A los superadministradores siempre en español. Quien todavía no tiene cuenta, el idioma con el que está navegando.
+ */
+function idioma_correo(string $para, ?int $liga_id = null): string
+{
+    $u = fila('SELECT rol, idioma, liga_id FROM usuarios WHERE lower(email) = lower(?)', [$para]);
+    if ($u && $u['rol'] === 'super') return 'es';
+    $ok = array_keys(idiomas());
+    if ($u && $u['idioma'] !== 'es' && in_array($u['idioma'], $ok, true)) return $u['idioma'];
+    $lid = $liga_id ?: (int)($u['liga_id'] ?? 0);
+    if ($lid) {
+        $i = (string)valor('SELECT idioma FROM ligas WHERE id = ?', [$lid]);
+        return in_array($i, $ok, true) ? $i : 'es';
+    }
+    return !$u && PHP_SAPI !== 'cli' ? idioma_actual() : 'es';
+}
+
+/** (24 dic 2026) Traduce un mensaje de varias líneas, línea por línea. */
+function tr_lineas(string $texto, string $idioma): string
+{
+    return implode("\n", array_map(fn($l) => tr($l, $idioma), explode("\n", $texto)));
+}
+
+/** (24 dic 2026) Los mensajes de confirm(), alert() y prompt() escritos como texto fijo. */
+function traducir_dialogos(string $js, string $idioma): string
+{
+    return preg_replace_callback('/\b(confirm|alert|prompt)\(\s*(\'(?:[^\'\\\\\n]|\\\\.)*\'|"(?:[^"\\\\\n]|\\\\.)*")/u', function ($m) use ($idioma) {
+        $comilla = $m[2][0];
+        $txt = $comilla === '"' ? json_decode($m[2]) : null;
+        if (!is_string($txt)) $txt = stripcslashes(substr($m[2], 1, -1));
+        $tr = tr_lineas($txt, $idioma);
+        if ($tr === $txt) return $m[0];
+        return $m[1] . '(' . $comilla . str_replace("\r", '', addcslashes($tr, "\\\n" . $comilla)) . $comilla;
+    }, $js) ?? $js;
+}
+
+/** (24 dic 2026) Textos fijos del JavaScript de la página (lista en app/idiomas/js.php). */
+function traducir_script(string $bloque, string $idioma): string
+{
+    static $listas = null;
+    $listas = $listas ?? (array)(include APP_DIR . '/idiomas/js.php');
+    if (!empty($listas[$idioma])) $bloque = strtr($bloque, $listas[$idioma]);
+    return traducir_dialogos($bloque, $idioma);
+}
+
+/** (24 dic 2026) El texto ya escrito de los botones «Enviar por WhatsApp» (?text=). */
+function traducir_enlace_wa(string $url, string $idioma): string
+{
+    return preg_replace_callback('/([?&]text=)([^&#]*)/', function ($m) use ($idioma) {
+        $txt = rawurldecode($m[2]);
+        $tr = tr_lineas($txt, $idioma);
+        return $tr === $txt ? $m[0] : $m[1] . rawurlencode($tr);
+    }, $url) ?? $url;
 }
 
 /** Traduce el HTML de la página completa (textos visibles y algunos atributos). */
 function traducir_html(string $html, string $idioma): string
 {
     if ($idioma === 'es' || $html === '' || !diccionario($idioma)) return $html;
-    // No se tocan scripts, estilos, áreas de texto, SVG ni código
+    // No se tocan estilos, áreas de texto, SVG ni código; en los scripts solo los textos conocidos (traducir_script)
     // (v30) tampoco lo que está entre <!--notr--> y <!--/notr--> (por ejemplo, un manual que ya está en ese idioma)
     $partes = preg_split('#(<(script|style|textarea|svg|code|pre)\b.*?</\2>|<!--notr-->.*?<!--/notr-->)#si', $html, -1, PREG_SPLIT_DELIM_CAPTURE);
     $out = '';
@@ -171,7 +267,7 @@ function traducir_html(string $html, string $idioma): string
             continue;
         }
         if (preg_match('#^<(script|style|textarea|svg|code|pre)\b#i', $p)) {
-            $out .= $p;
+            $out .= stripos($p, '<script') === 0 ? traducir_script($p, $idioma) : $p;
             $i++; // el nombre de la etiqueta capturado
             continue;
         }
@@ -184,7 +280,7 @@ function traducir_html(string $html, string $idioma): string
             return $tr === $txt ? $m[0] : '>' . htmlspecialchars($tr, ENT_NOQUOTES, 'UTF-8') . '<';
         }, $p);
         // Atributos visibles
-        $p = preg_replace_callback('/\b(placeholder|title|aria-label|alt|data-confirmar)="([^"]*)"/u', function ($m) use ($idioma) {
+        $p = preg_replace_callback('/\b(placeholder|title|aria-label|alt|data-confirmar|data-ocupado)="([^"]*)"/u', function ($m) use ($idioma) {
             $txt = html_entity_decode($m[2], ENT_QUOTES | ENT_HTML5, 'UTF-8');
             $tr = tr($txt, $idioma);
             return $tr === $txt ? $m[0] : $m[1] . '="' . htmlspecialchars($tr, ENT_QUOTES, 'UTF-8') . '"';
@@ -194,6 +290,17 @@ function traducir_html(string $html, string $idioma): string
                 $txt = html_entity_decode($v[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
                 return 'value="' . htmlspecialchars(tr($txt, $idioma), ENT_QUOTES, 'UTF-8') . '"';
             }, $m[0]);
+        }, $p);
+        // (24 dic 2026) confirm() de botones y formularios, y el mensaje de los enlaces de WhatsApp
+        $p = preg_replace_callback('/\b(on[a-z]+)="([^"]*)"/u', function ($m) use ($idioma) {
+            $js = html_entity_decode($m[2], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $tr = traducir_script($js, $idioma);
+            return $tr === $js ? $m[0] : $m[1] . '="' . htmlspecialchars($tr, ENT_QUOTES, 'UTF-8') . '"';
+        }, $p);
+        $p = preg_replace_callback('#\bhref="(https://(?:wa\.me/|api\.whatsapp\.com/)[^"]*)"#u', function ($m) use ($idioma) {
+            $url = html_entity_decode($m[1], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $tr = traducir_enlace_wa($url, $idioma);
+            return $tr === $url ? $m[0] : 'href="' . htmlspecialchars($tr, ENT_QUOTES, 'UTF-8') . '"';
         }, $p);
         $out .= $p;
     }

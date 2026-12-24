@@ -466,7 +466,8 @@ function avisos_demos(): void
             . ($wa ? "\n\nEscribirle por WhatsApp: https://wa.me/" . $wa . '?text=' . rawurlencode($msg) : ''), 'demo_' . $etapa . ':' . $l['id']);
         if (smtp_configurado() && filter_var((string)$l['contacto_email'], FILTER_VALIDATE_EMAIL)) {
             try {
-                smtp_enviar((string)$l['contacto_email'], ($etapa === 'dia5' ? 'Le quedan 2 días de su demo de ' : 'Hoy termina su demo de ') . marca(), $msg . "\n\n" . ajuste('empresa') . (ajuste('ventas_whatsapp') !== '' ? ' · WhatsApp ' . ajuste('ventas_whatsapp') : ''));
+                $idi = idioma_correo((string)$l['contacto_email'], (int)$l['id']); // (24 dic 2026) en su idioma
+                smtp_enviar((string)$l['contacto_email'], tr(($etapa === 'dia5' ? 'Le quedan 2 días de su demo de ' : 'Hoy termina su demo de ') . marca(), $idi), tr_lineas($msg, $idi) . "\n\n" . ajuste('empresa') . (ajuste('ventas_whatsapp') !== '' ? ' · WhatsApp ' . ajuste('ventas_whatsapp') : ''));
             } catch (Throwable $ex) {
                 error_log('demo correo: ' . $ex->getMessage());
             }

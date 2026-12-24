@@ -61,7 +61,7 @@ function cabecera_admin(string $titulo): void
 <header class="tk-arriba">
   <div class="tk-arriba-izq">
     <?php if ($u): ?><button class="tk-boton-menu" type="button" aria-label="Abrir el menú" aria-expanded="false">☰</button><?php endif; ?>
-    <a class="tk-marca" href="admin.php"><?= $liga && ($liga['logo'] ?? '') !== '' ? '<img src="' . e($liga['logo']) . '" alt="">' : '<span class="tk-logo">' . e(tk_iniciales_programa()) . '</span>' ?><span><b><?= e($nombre_neg) ?></b><small><?= e(tk_linea_plan($liga)) ?></small></span></a>
+    <a class="tk-marca" href="admin.php"><?= $liga && ($liga['logo'] ?? '') !== '' ? '<img src="' . e($liga['logo']) . '" alt="">' : '<span class="tk-logo"><!--notr-->' . e(tk_iniciales_programa()) . '<!--/notr--></span>' ?><span><b><?= e($nombre_neg) ?></b><small><?= e(tk_linea_plan($liga)) ?></small></span></a>
   </div>
   <div class="tk-usuario">
     <?= tc_enlace_volver() // (Tukán Central) «← Panel Tukán» si la sesión vino del panel central ?>

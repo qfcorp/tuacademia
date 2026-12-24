@@ -97,7 +97,7 @@ cabecera_admin('Clases particulares');
     <?php if (!$hor): ?><p class="suave">No hay clases particulares en el horario de este día. Arme el horario de cada alumno en la pestaña <b>Por alumno</b>.</p><?php else: ?>
     <div class="tabla-scroll"><table><tr><th>Hora</th><th>Alumno</th><th>Profesor</th><th>Saldo</th><th>Asistencia</th></tr>
       <?php foreach ($hor as $h): $pq = paquete_vigente((int)$h['alumno_id']); $s = $pq ? (int)$pq['clases_total'] - (int)$pq['clases_usadas'] : 0; ?>
-        <tr><td><b><?= e($h['hora_inicio']) ?></b><?= $h['hora_fin'] ? '<br><small class="suave">a ' . e($h['hora_fin']) . '</small>' : '' ?></td>
+        <tr><td><b><?= e($h['hora_inicio']) ?></b><?= $h['hora_fin'] ? '<br><small class="suave">' . (['en' => 'to', 'fr' => 'à', 'pt' => 'às', 'it' => 'alle'][idioma_actual()] ?? 'a') . ' ' . e($h['hora_fin']) . '</small>' : '' ?></td>
           <td><a href="admin.php?p=particulares&amp;a=<?= (int)$h['alumno_id'] ?>"><?= e(nombre_alumno($h)) ?></a><?= $h['instrumento'] ? '<br><small class="suave">🎵 ' . e($h['instrumento']) . '</small>' : '' ?></td>
           <td><?= e($h['profesor'] ?? '—') ?><?= $h['lugar'] ? '<br><small class="suave">' . e($h['lugar']) . '</small>' : '' ?></td>
           <td><?= $pq ? '<b>' . $s . '</b> clase' . ($s === 1 ? '' : 's') : '<span class="etiqueta roja">sin paquete</span>' ?></td>

@@ -977,7 +977,7 @@ function html_eventos_alumno(array $a): string
     $h = '<div class="tarjeta"><h3 style="margin-top:0">🎭 Próximos recitales y presentaciones</h3>';
     foreach ($evs as $e) {
         $h .= '<p style="margin:.4rem 0"><b>' . e($e['nombre']) . '</b> · ' . e(acad_fecha_texto($e['fecha'])) . ($e['hora'] !== '' ? ' · ' . e($e['hora']) : '') . ($e['lugar'] !== '' ? ' · 📍 ' . e($e['lugar']) : '') . '</p>';
-        if ($e['numeros']) $h .= '<p class="suave" style="margin:.2rem 0">Participa en: ' . e(implode(', ', array_map(fn($n) => $n['titulo'] . ($n['talla'] !== '' ? ' (talla ' . $n['talla'] . ')' : ''), $e['numeros']))) . '</p>';
+        if ($e['numeros']) $h .= '<p class="suave" style="margin:.2rem 0">Participa en: ' . implode(', ', array_map(fn($n) => '<span>' . e($n['titulo']) . '</span>' . ($n['talla'] !== '' ? ' <span>(talla ' . e($n['talla']) . ')</span>' : ''), $e['numeros'])) . '</p>';
         if ($e['ensayos']) {
             $h .= '<ul style="margin:.2rem 0 .6rem">';
             foreach (array_slice($e['ensayos'], 0, 6) as $s) $h .= '<li>' . ($s['tipo'] === 'general' ? '⭐ Ensayo general' : 'Ensayo') . ': ' . e(acad_fecha_texto($s['fecha'])) . ($s['hora_inicio'] !== '' ? ' · ' . e($s['hora_inicio']) . ($s['hora_fin'] !== '' ? '–' . e($s['hora_fin']) : '') : '') . ($s['lugar'] !== '' ? ' · ' . e($s['lugar']) : '') . '</li>';

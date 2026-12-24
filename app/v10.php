@@ -660,7 +660,8 @@ function recuperar_enviar_codigo(array $u): string
         $canal = 'telegram';
     } elseif (smtp_configurado() && filter_var($u['email'], FILTER_VALIDATE_EMAIL)) {
         try {
-            smtp_enviar($u['email'], 'Código para cambiar su contraseña', 'Hola ' . $u['nombre'] . ",\n\n" . $texto . "\n\n" . marca());
+            $idi = idioma_correo((string)$u['email']); // (24 dic 2026) en su idioma
+            smtp_enviar($u['email'], tr('Código para cambiar su contraseña', $idi), tr_lineas('Hola ' . $u['nombre'] . ",\n\n" . $texto . "\n\n" . marca(), $idi));
             $canal = 'correo';
         } catch (RuntimeException $ex) {
             bitacora_evento('recuperacion', 'No se pudo enviar el correo de recuperación a ' . $u['email'] . ': ' . $ex->getMessage(), $u['liga_id'] ? (int)$u['liga_id'] : null, (int)$u['id']);
